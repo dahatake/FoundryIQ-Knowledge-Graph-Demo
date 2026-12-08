@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見えない連鎖を追え — Foundry IQ ナレッジグラフ</title>
+<script>try{var p=localStorage.getItem("kg-theme")||"system";document.documentElement.dataset.theme=p==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<!-- アイコン（Fluent 風の単色ラインアイコン / currentColor） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="g-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></g>
+  </defs>
+  <symbol id="i-network" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6.4l7 1.2M7.3 8.2l3.4 7.6M16.7 10.3l-3.3 5.7"/></g></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></g></symbol>
+  <symbol id="i-checklist" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/></g></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></g></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a3.5 3.5 0 0 0 .4-7A5.5 5.5 0 0 0 7.3 9.6 4.2 4.2 0 0 0 7 18z"/></g></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
+  <symbol id="i-compute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></g></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></g></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h2.5v14H6zM19 5.7v12.6a.5.5 0 0 1-.8.4L10 12.4a.5.5 0 0 1 0-.8l8.2-6.3a.5.5 0 0 1 .8.4z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 5H18v14h-2.5zM5 5.7v12.6a.5.5 0 0 0 .8.4L14 12.4a.5.5 0 0 0 0-.8L5.8 5.3a.5.5 0 0 0-.8.4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+</svg>
+
+<!-- オープニング -->
+<section id="opening" role="dialog" aria-label="オープニング（Esc でスキップ）">
+  <div class="op-inner">
+    <div class="op-date">2026.09.14 &nbsp;—&nbsp; 富山 ／ 架空の調査シナリオ</div>
+    <h1 class="op-title"><span>見えない連鎖</span>を追え</h1>
+    <p class="op-line" data-t="北陸化成 富山工場。成形用樹脂のロット L-2409-T に、金属粉が混入した。"></p>
+    <p class="op-line" data-t="18.4 トンはすでに出荷済み。行き先は「浜松工場向け」とだけ書かれている。"></p>
+    <p class="op-line" data-t="その樹脂は、どの部品に、どのユニットに、どの車に載ったのか。"></p>
+    <p class="op-line strong" data-t="答えは 15 の文書にバラバラに散らばっている。"></p>
+    <button id="startBtn" class="cta" disabled>調査を開始する <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <div class="op-sub">同じ文書・同じモデル（gpt-6.2-sol）で「通常の検索」と「Foundry IQ ナレッジグラフ」を対決させます</div>
+  </div>
+</section>
+
+<header id="top">
+  <div class="brand">
+    <div class="logo"><svg class="i" aria-hidden="true"><use href="#i-network"/></svg></div>
+    <div>
+      <div class="t1">見えない連鎖を追え</div>
+      <div class="t2">Foundry IQ ナレッジグラフ × サプライチェーン影響調査</div>
+    </div>
+  </div>
+  <nav aria-label="メインビュー">
+    <button class="tab active" aria-current="page" data-view="arena"><svg class="i" aria-hidden="true"><use href="#i-compare"/></svg> 対決</button>
+    <button class="tab" aria-current="false" data-view="eval"><svg class="i" aria-hidden="true"><use href="#i-checklist"/></svg> 全問評価</button>
+    <button class="tab" aria-current="false" data-view="why"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg> なぜグラフか</button>
+    <button class="tab" aria-current="false" data-view="docs"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg> 原本 15 文書</button>
+    <button class="tab" aria-current="false" data-view="arch"><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg> Azureアプリケーション アーキテクチャ</button>
+  </nav>
+  <div class="theme" role="radiogroup" aria-label="配色テーマ">
+    <button type="button" role="radio" aria-checked="false" data-theme="light" aria-label="ライト" title="ライト"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button type="button" role="radio" aria-checked="false" data-theme="dark" aria-label="ダーク" title="ダーク"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button type="button" role="radio" aria-checked="false" data-theme="system" aria-label="システム設定に合わせる" title="システム設定に合わせる"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg></button>
+  </div>
+  <div id="info" class="info"></div>
+</header>
+
+<main>
+  <!-- 対決 -->
+  <section id="view-arena" class="view active">
+    <div class="missions" id="missions"></div>
+    <div class="askbar">
+      <input id="q" aria-label="調査する質問" maxlength="1200" placeholder="自由に質問することもできます（例：EWP-40 を作っている工場はどこ？）">
+      <label for="topK">通常検索 k</label>
+      <select id="topK" aria-label="通常検索の取得チャンク数">
+        <option value="5">5（標準）</option>
+        <option value="15">15（取得数を増やす対照）</option>
+      </select>
+      <button id="askBtn" class="cta small"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> 調査</button>
+    </div>
+
+    <div class="router" id="router">
+      <div class="router-label">Microsoft Decision の方式推奨（比較では両方を実行）</div>
+      <div class="gauge"><div class="g-search">通常検索 <b id="pSearch">–</b></div><div class="g-bar"><i id="gFill"></i></div><div class="g-graph"><b id="pGraph">–</b> ナレッジグラフ</div></div>
+    </div>
+
+    <div class="arena">
+      <div class="side left" id="sideSearch">
+        <div class="side-head"><span class="badge b-search">A</span> 通常の検索 <small>ハイブリッド（キーワード＋ベクトル＋再ランク）上位 <b id="baselineK">5</b> チャンク → gpt-6.2-sol</small></div>
+        <div class="steps"></div>
+        <div class="docgrid"></div>
+        <div class="answer"></div>
+        <div class="verdict" aria-live="polite"></div>
+      </div>
+
+      <div class="center">
+        <div class="graph-wrap">
+          <svg id="graph"></svg>
+          <div class="graph-legend" id="legend"></div>
+          <div class="graph-caption" id="graphCaption">エンティティグラフ（オントロジーに沿って自動抽出）</div>
+        </div>
+        <div class="chain" id="chain"></div>
+      </div>
+
+      <div class="side right" id="sideGraph">
+        <div class="side-head"><span class="badge b-graph">B</span> ナレッジグラフ <small>Foundry IQ entity graph（GQL＋来歴）→ gpt-6.2-sol</small></div>
+        <div class="steps"></div>
+        <div class="docgrid"></div>
+        <div class="gql"></div>
+                <div class="answer"></div>
+        <div class="verdict" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全問評価 -->
+  <section id="view-eval" class="view">
+    <div class="eval-head">
+      <div>
+        <h2>正解データによる全問評価</h2>
+        <p>10 問を両方式で実行し、<b>原文に基づく固定の正解データ</b>と文字列照合します。各問1試行で、エラーも不一致に含めます。自動判定や Decision の根拠性推定は正しさの保証ではなく、回答と原文の確認が必要です。</p>
+      </div>
+      <button id="evalBtn" class="cta">全問を実行</button>
+    </div>
+    <div class="bigscore">
+      <div class="bs search"><div class="bs-l">通常の検索</div><div class="bs-n" id="bsS">–</div><div class="bs-s" id="bsS2"></div></div>
+      <div class="vs">VS</div>
+      <div class="bs graph"><div class="bs-l">ナレッジグラフ</div><div class="bs-n" id="bsG">–</div><div class="bs-s" id="bsG2"></div></div>
+    </div>
+    <table class="evaltbl" id="evalTbl">
+      <thead><tr><th>#</th><th>種別</th><th>質問</th><th>通常の検索</th><th>ナレッジグラフ</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- なぜグラフか -->
+  <section id="view-why" class="view">
+    <div class="why">
+      <h2>なぜナレッジグラフが必要なのか</h2>
+      <div class="why-grid">
+        <div class="card"><h3>① 事実が「分散」している</h3><p>「L-2409-T → HX-220 → ECU-K5 → ソラリス」という連鎖は、ロット記録・部品仕様書・BOM・車種構成表の<b>別文書</b>を結ぶ必要があります。類似度上位 k 件だけでは中間の証拠が取得されず、連鎖が途中で切れる場合があります。</p></div>
+        <div class="card"><h3>② 「似ている」は「関係がある」ではない</h3><p>軽EV「カゼ」のプレスリリースにも「北陸化成」「富山工場」が登場します。しかし使っているのは別素材 HR-BIO3。<b>語彙の近さと因果的な関係は別物</b>です。関係の型と原文を確認して取り違えを防ぎます。</p></div>
+        <div class="card"><h3>③ 表記揺れ・伏せ字</h3><p>「TSK」「東邦精密」「東邦精密工業」。このプレビューの抽出では別ノードになる場合があるため、<b>検索計画で別名を展開</b>します。部品と車種の採用関係を別文書から調べられますが、それだけでは直接納入を証明できません。</p></div>
+        <div class="card"><h3>④ 列挙と網羅</h3><p>「影響を受ける車種を<b>すべて</b>」を問う場合、グラフは抽出済みの関係を走査して集合として返せます。ただし<b>抽出漏れ・誤った GQL・古い原文</b>があれば欠落します。グラフも網羅性を自動では保証しません。</p></div>
+        <div class="card"><h3>⑤ 説明可能性（来歴）</h3><p>グラフのエッジには抽出元チャンクの来歴があります。GQL と返却行、取得した原文を照合できます。中央の点灯は<b>返却ノードと生成回答からの強調表示</b>であり、実行経路の完全な再現ではありません。</p></div>
+        <div class="card"><h3>⑥ 使い分けと比較条件</h3><p>単一文書の質問（Q8・Q9）は通常検索でも十分です。Decision は推奨のみで、比較のため<b>両方を実行</b>します。グラフ側は計画 LLM＋文書検索＋来歴取得で、合計15原文を取得することもあり、同一コストではありません。通常検索 k=15 の対照も試してください。小規模データの全件投入や多段の通常 RAG でも答えられる場合があります。</p></div>
+      </div>
+      <h3 class="mt">オントロジー（取り込み時の抽出スキーマ）</h3>
+      <div id="ontology" class="ontology"></div>
+    </div>
+  </section>
+
+  <!-- 原本 -->
+  <section id="view-docs" class="view">
+    <div class="docs-layout">
+      <ul id="docList"></ul>
+      <article id="docBody"><p class="muted">左の文書を選ぶと原文を表示します。すべて架空の企業・人物・製品です。</p></article>
+    </div>
+  </section>
+
+  <!-- Azure アーキテクチャ -->
+  <section id="view-arch" class="view">
+    <div class="arch-head">
+      <div>
+        <h2>Azureアプリケーション アーキテクチャ</h2>
+        <p id="archSummary" class="muted">シナリオを選ぶと、入力データがどの Azure コンポーネントにどんなメッセージとして届き、何が処理され、何が作られ、次にどこへ送られるかを順に再生します。</p>
+      </div>
+      <div class="arch-legend">
+        <span><i class="lg-app"></i>アプリが直接呼ぶ</span>
+        <span><i class="lg-int"></i>Foundry IQ 内部（activity で観測）</span>
+        <span><i class="lg-live"></i>実測値</span>
+      </div>
+    </div>
+    <div class="arch-controls">
+      <div class="flowtabs" id="flowTabs" role="tablist" aria-label="再生するシナリオ"></div>
+      <div class="arch-live">
+        <input id="archQ" aria-label="アーキテクチャ図で再生する質問" maxlength="1200" placeholder="質問を入力すると、実際の呼び出しを計測して再生します">
+        <button id="archLiveBtn" class="cta small">実リクエストで再生</button>
+      </div>
+      <div class="arch-player">
+        <button id="archPrev" aria-label="前のステップ"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button id="archPlay" aria-label="再生 / 一時停止"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <button id="archNext" aria-label="次のステップ"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+        <label>速度 <select id="archSpeed" aria-label="再生速度"><option value="0.6">ゆっくり</option><option value="1" selected>標準</option><option value="1.8">速く</option></select></label>
+      </div>
+    </div>
+    <div class="arch-layout">
+      <div class="arch-stage">
+        <svg id="archSvg" role="group" aria-label="Azure アーキテクチャ図（各コンポーネントは Tab で選択できます）"></svg>
+        <div class="arch-hint">コンポーネントをクリックすると目的と機能を表示します</div>
+      </div>
+      <aside class="arch-side">
+        <div id="archStep" class="arch-step" aria-live="polite"></div>
+        <ol id="archSteps" class="arch-steps"></ol>
+        <div id="archComp" class="arch-comp"></div>
+      </aside>
+    </div>
+    <div class="arch-bottom">
+      <div class="arch-cards" id="archCards"></div>
+      <div class="arch-trace"><h3>実測トレース（calls）</h3><div id="archTrace" class="muted">「実リクエストで再生」を押すか、対決タブで質問すると、アプリが実際に呼び出した Azure API の順序・状態・所要時間・サイズを表示します。</div></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

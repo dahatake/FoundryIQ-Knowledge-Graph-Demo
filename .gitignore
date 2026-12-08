@@ -1,0 +1,7 @@
+.azure/
+.vscode/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+node_modules/

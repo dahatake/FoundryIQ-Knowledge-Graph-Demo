@@ -1,0 +1,1971 @@
+{
+ "base": "https://ca-web-xnyzhzg6maspe.bluemushroom-9697ef0d.japaneast.azurecontainerapps.io",
+ "completed_at": "2026-12-08T02:51:21.476017+00:00",
+ "info": {
+  "chat": "gpt-6.2-sol",
+  "iqModel": "gpt-6.1-sol",
+  "decision": "decision-1-1",
+  "knowledgeSource": "ks-supplychain-graph",
+  "knowledgeBase": "kb-supplychain-graph",
+  "graphName": "supplychain",
+  "chunkIndex": "ks-supplychain-graph-index",
+  "graphIndex": "ks-supplychain-graph-graph-index",
+  "topK": 5,
+  "semantic": "ks-supplychain-graph-semantic-configuration",
+  "docs": 15
+ },
+ "top_k": 5,
+ "trials": 3,
+ "summary": [
+  {
+   "id": "Q1",
+   "type": "多段推論",
+   "strategy": "graph",
+   "route": {
+    "id": "Q1",
+    "choice": "graph",
+    "p_graph": 0.9998816985497443
+   },
+   "search": {
+    "acc": 0.0,
+    "cov": 0.17,
+    "grounded": 0.7698014334609731,
+    "errors": 0
+   },
+   "graph": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.9870298473259752,
+    "errors": 0
+   }
+  },
+  {
+   "id": "Q2",
+   "type": "多段推論",
+   "strategy": "graph",
+   "route": {
+    "id": "Q2",
+    "choice": "graph",
+    "p_graph": 0.9999336524122295
+   },
+   "search": {
+    "acc": 0.0,
+    "cov": 0.5,
+    "grounded": 0.9022096495663132,
+    "errors": 0
+   },
+   "graph": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.651836785328847,
+    "errors": 0
+   }
+  },
+  {
+   "id": "Q3",
+   "type": "集約",
+   "strategy": "graph",
+   "route": {
+    "id": "Q3",
+    "choice": "graph",
+    "p_graph": 0.9947149172371385
+   },
+   "search": {
+    "acc": 1.0,
+    "cov": 0.5,
+    "grounded": 0.9334896978199008,
+    "errors": 0
+   },
+   "graph": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.6919621720375745,
+    "errors": 0
+   }
+  },
+  {
+   "id": "Q4",
+   "type": "別名解決",
+   "strategy": "graph",
+   "route": {
+    "id": "Q4",
+    "choice": "graph",
+    "p_graph": 0.9880198846805586
+   },
+   "search": {
+    "acc": 0.0,
+    "cov": 0.75,
+    "grounded": 0.9877704090199488,
+    "errors": 0
+   },
+   "graph": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.7779620574569571,
+    "errors": 0
+   }
+  },
+  {
+   "id": "Q5",
+   "type": "多段推論",
+   "strategy": "graph",
+   "route": {
+    "id": "Q5",
+    "choice": "graph",
+    "p_graph": 0.9998853772402287
+   },
+   "search": {
+    "acc": 1.0,
+    "cov": 0.67,
+    "grounded": 0.9902360791212246,
+    "errors": 0
+   },
+   "graph": {
+    "acc": 1.0,
+    "cov": 0.89,
+    "grounded": 0.9335528170808662,
+    "errors": 0
+   }
+  },
+  {
+   "id": "Q6",
+   "type": "ロット追跡",
+   "strategy": "graph",
+   "route": {
+    "id": "Q6",
+    "choice": "graph",
+    "p_graph": 0.999785916180504
+   },
+   "search": {
+    "acc": 1.0,
+    "cov": 0.5,
+    "grounded": 0.9979377180171379,
+    "errors": 0
+   },
+   "graph": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.7377546916822583,
+    "errors": 0
+   }
+  },
+  {
+   "id": "Q7",
+   "type": "誤検知の回避",
+   "strategy": "graph",
+   "route": {
+    "id": "Q7",
+    "choice": "graph",
+    "p_graph": 0.999846235108211
+   },
+   "search": {
+    "acc": 0.0,
+    "cov": 0.5,
+    "grounded": 0.6140387420418493,
+    "errors": 0
+   },
+   "graph": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.6666652612519314,
+    "errors": 0
+   }
+  },
+  {
+   "id": "Q8",
+   "type": "対照（単一文書）",
+   "strategy": "search",
+   "route": {
+    "id": "Q8",
+    "choice": "graph",
+    "p_graph": 0.5700999575735209
+   },
+   "search": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.9950262667162583,
+    "errors": 0
+   },
+   "graph": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.9656880796833822,
+    "errors": 0
+   }
+  },
+  {
+   "id": "Q9",
+   "type": "対照（単一文書）",
+   "strategy": "search",
+   "route": {
+    "id": "Q9",
+    "choice": "search",
+    "p_graph": 0.20066014683619107
+   },
+   "search": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.9998411901413347,
+    "errors": 0
+   },
+   "graph": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.9997294281389667,
+    "errors": 0
+   }
+  },
+  {
+   "id": "Q10",
+   "type": "共通ノード",
+   "strategy": "graph",
+   "route": {
+    "id": "Q10",
+    "choice": "graph",
+    "p_graph": 0.9997883674340275
+   },
+   "search": {
+    "acc": 1.0,
+    "cov": 0.67,
+    "grounded": 0.44819077205739083,
+    "errors": 0
+   },
+   "graph": {
+    "acc": 1.0,
+    "cov": 1.0,
+    "grounded": 0.44649361492856515,
+    "errors": 0
+   }
+  }
+ ],
+ "runs": [
+  {
+   "id": "Q1",
+   "mode": "search",
+   "trial": 0,
+   "error": null,
+   "correct": false,
+   "recall": 0.0,
+   "missing": [
+    "ソラリス",
+    "ミズホ"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.17,
+   "grounded": 0.7518971768962608,
+   "answer_items": [],
+   "answer": "INC-2609の影響を受ける可能性がある大和モビリティの車種は、証拠からは判断できない。対象はHR-PBT9のロットL-2409-Tで、東邦精密工業の浜松工場向けとたどれるが、使用部品や搭載車種は不明。「カゼ」で確認できる採用樹脂は内装用のHR-BIO3で、対象樹脂とは異なる。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d10_press_release_kaze.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 557,
+   "gql": null
+  },
+  {
+   "id": "Q1",
+   "mode": "search",
+   "trial": 1,
+   "error": null,
+   "correct": false,
+   "recall": 0.0,
+   "missing": [
+    "ソラリス",
+    "ミズホ"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.17,
+   "grounded": 0.6299005845431902,
+   "answer_items": [],
+   "answer": "影響を受ける可能性がある大和モビリティの車種は、証拠からは判断できない。異物混入は難燃性PBT樹脂「HR-PBT9」のロット「L-2409-T」に限定され、出荷先は東邦精密工業（TSK）浜松工場とたどれるが、同ロットを使用した部品や搭載車種は示されていない。「カゼ」の内装に採用された樹脂は、同じ富山工場で生産された別材料「HR-BIO3」であり、その採用は本件の影響を示す根拠ではない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d10_press_release_kaze.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 523,
+   "gql": null
+  },
+  {
+   "id": "Q1",
+   "mode": "search",
+   "trial": 2,
+   "error": null,
+   "correct": false,
+   "recall": 0.0,
+   "missing": [
+    "ソラリス",
+    "ミズホ"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.17,
+   "grounded": 0.9276065389434683,
+   "answer_items": [],
+   "answer": "影響を受ける可能性がある大和モビリティの車種は、証拠からは判断できない。異物混入が確認されたHR-PBT9のロットL-2409-Tは東邦精密工業の浜松工場向けだが、使用部品や搭載車種は確認できない。「カゼ」の内装に採用されたHR-BIO3は、今回の対象とは別の樹脂である。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d10_press_release_kaze.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 185,
+   "gql": null
+  },
+  {
+   "id": "Q1",
+   "mode": "graph",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9817457022960555,
+   "answer_items": [
+    "ソラリス",
+    "ミズホ"
+   ],
+   "answer": "影響を受ける可能性がある大和モビリティの車種は、**ソラリス**と**ミズホ**です。異物が混入した樹脂ロット L-2409-T で成形された HX-220 は、ソラリスの ECU-K5 と、ミズホの EWP-40 内の PCB-P2 に使われた記録があります。該当部品が実際に搭載された車両の範囲は、証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d10_press_release_kaze.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 23132,
+   "gql": [
+    "MATCH (o:`Organization`)-[:`operates`]->(f:`Facility`)<-[:`occurredAt`]-(i:`Incident`)-[:`affectsLot`]->(l:`Lot`)-[:`lotOfMaterial`]->(m:`Material`)<-[:`usesMaterial`]-(c:`Component`) WHERE i.name = 'INC-2609' AND LOWER(o.name) CONTAINS '北陸化成' AND LOWER(f.name) CONTAINS '富山工場' RETURN DISTINCT i.name AS incident, o.name AS organization, f.name AS facility, l.name AS resin_lot, m.name AS material, c.name AS component",
+    "MATCH (c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`)<-[:`producesVehicle`]-(m:`Organization`) WHERE c.name = 'HX-220' RETURN DISTINCT u.name AS unit_name, null AS intermediate_component_name, v.name AS vehicle_name, m.name AS manufacturer_name UNION DISTINCT MATCH (c:`Component`)-[:`componentOf`]->(i:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`)<-[:`producesVehicle`]-(m:`Organization`) WHERE c.name = 'HX-220' RETURN DISTINCT u.name AS unit_name, i.name AS intermediate_component_name, v.name AS vehicle_name, m.name AS manufacturer_name UNION DISTINCT MATCH (c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE c.name = 'HX-220' AND NOT EXISTS { (m:`Organization`)-[:`producesVehicle`]->(v) } RETURN DISTINCT u.name AS unit_name, null AS intermediate_component_name, v.name AS vehicle_name, null AS manufacturer_name UNION DISTINCT MATCH (c:`Component`)-[:`componentOf`]->(i:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE c.name = 'HX-220' AND NOT EXISTS { (m:`Organization`)-[:`producesVehicle`]->(v) } RETURN DISTINCT u.name AS unit_name, i.name AS intermediate_component_name, v.name AS vehicle_name, null AS manufacturer_name"
+   ]
+  },
+  {
+   "id": "Q1",
+   "mode": "graph",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9897572077164405,
+   "answer_items": [
+    "ソラリス",
+    "ミズホ"
+   ],
+   "answer": "影響を受ける可能性がある大和モビリティの車種は「ソラリス」と「ミズホ」です。異物混入が確認された樹脂ロット L-2409-T はコネクタ HX-220 に使われ、ソラリスには ECU-K5、ミズホには制御基板 PCB-P2 を組み込んだ電動ウォーターポンプ EWP-40 を介して影響する可能性があります。該当部品を実際に搭載した車両の車台番号や不具合の発生有無は、証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d10_press_release_kaze.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 27587,
+   "gql": [
+    "MATCH (org:`Organization`)-[:`producesMaterial`]->(material:`Material`)<-[:`lotOfMaterial`]-(lot:`Lot`)<-[:`madeFromLot`]-(componentLot:`Lot`)-[:`lotOfComponent`]->(component:`Component`), (incident:`Incident`)-[:`affectsLot`]->(lot) WHERE LOWER(org.name) CONTAINS '北陸化成' AND incident.name = 'INC-2609' RETURN DISTINCT incident.name AS incident_name, org.name AS organization_name, material.name AS material_name, lot.name AS affected_lot, component.name AS component_name",
+    "MATCH (c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE c.name = 'HX-220' RETURN DISTINCT c.name AS component, u1.name AS unit_1, NULL AS unit_2, v.name AS vehicle UNION DISTINCT MATCH (c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`componentOf`]->(u2:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE c.name = 'HX-220' RETURN DISTINCT c.name AS component, u1.name AS unit_1, u2.name AS unit_2, v.name AS vehicle"
+   ]
+  },
+  {
+   "id": "Q1",
+   "mode": "graph",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9895866319654296,
+   "answer_items": [
+    "ソラリス",
+    "ミズホ"
+   ],
+   "answer": "影響を受ける可能性がある大和モビリティの車種は「ソラリス」と「ミズホ」です。異物混入が確認された樹脂ロット L-2409-T はコネクタ HX-220 に使われ、ソラリスには ECU-K5 経由、ミズホには PCB-P2 を組み込んだ EWP-40 経由でつながります。対象部品が実際に搭載された車両の車台番号や、不具合の発生有無は証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d10_press_release_kaze.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 21919,
+   "gql": [
+    "MATCH (o:`Organization`)-[:`operates`]->(f:`Facility`)<-[:`occurredAt`]-(i:`Incident`)-[:`affectsLot`]->(l:`Lot`)-[:`lotOfMaterial`]->(m:`Material`)<-[:`usesMaterial`]-(c:`Component`) WHERE i.name = 'INC-2609' AND LOWER(o.name) CONTAINS '北陸化成' AND LOWER(f.name) CONTAINS '富山工場' RETURN DISTINCT i.name AS incident_name, o.name AS organization_name, f.name AS facility_name, m.name AS material_name, l.name AS lot_name, c.name AS component_name",
+    "MATCH (source:`Component`)-[:`componentOf`]->(c1:`Component`)-[:`installedIn`]->(v:`Vehicle`)<-[:`producesVehicle`]-(maker:`Organization`) WHERE source.name = 'HX-220' AND LOWER(maker.name) CONTAINS '大和モビリティ' RETURN DISTINCT source.name AS source_component, c1.name AS component_1, NULL AS component_2, v.name AS vehicle, maker.name AS manufacturer UNION DISTINCT MATCH (source:`Component`)-[:`componentOf`]->(c1:`Component`)-[:`componentOf`]->(c2:`Component`)-[:`installedIn`]->(v:`Vehicle`)<-[:`producesVehicle`]-(maker:`Organization`) WHERE source.name = 'HX-220' AND LOWER(maker.name) CONTAINS '大和モビリティ' RETURN DISTINCT source.name AS source_component, c1.name AS component_1, c2.name AS component_2, v.name AS vehicle, maker.name AS manufacturer"
+   ]
+  },
+  {
+   "id": "Q2",
+   "mode": "search",
+   "trial": 0,
+   "error": null,
+   "correct": false,
+   "recall": 0.75,
+   "missing": [
+    "PCB-P2"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.9319818658543653,
+   "answer_items": [],
+   "answer": "L-2409-Tから『ミズホ』までの部品の連鎖は、証拠からは判断できない。確認できるのは、金属粉が混入した樹脂HR-PBT9のロットL-2409-Tが、TSK浜松工場でHX-220の成形ロットC-0915〜C-0920に使われたところまで。HX-220は全数出荷済みだが、出荷先や、『ミズホ』搭載のECU-K3・EWP-40・PS-7のいずれかに組み込まれたかは、証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d12_supply_chain_meeting_minutes.md"
+   ],
+   "retrieve_ms": 416,
+   "gql": null
+  },
+  {
+   "id": "Q2",
+   "mode": "search",
+   "trial": 1,
+   "error": null,
+   "correct": false,
+   "recall": 0.75,
+   "missing": [
+    "PCB-P2"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.9195230765152815,
+   "answer_items": [],
+   "answer": "L-2409-Tからミズホまでの部品の連鎖は、証拠からは判断できない。確認できるのは、金属粉が混入した難燃性PBT樹脂HR-PBT9（L-2409-T）→TSK浜松工場で成形されたHX-220（成形ロットC-0915〜C-0920）まで。HX-220は全数出荷済みだが、出荷先と組込先は記載されておらず、ミズホ搭載のECU-K3、EWP-40、PS-7との接続は確認できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d12_supply_chain_meeting_minutes.md"
+   ],
+   "retrieve_ms": 993,
+   "gql": null
+  },
+  {
+   "id": "Q2",
+   "mode": "search",
+   "trial": 2,
+   "error": null,
+   "correct": false,
+   "recall": 0.75,
+   "missing": [
+    "PCB-P2"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.8551240063292928,
+   "answer_items": [],
+   "answer": "汚染ロット L-2409-T からミズホまでの部品の連鎖は、証拠からは判断できない。確認できるのは、北陸化成の難燃性PBT樹脂 HR-PBT9（L-2409-T）がTSK浜松工場でHX-220（成形ロット C-0915〜C-0920）に使われ、全数出荷されたところまで。HX-220の出荷先や、ミズホの搭載部品（ECU-K3、EWP-40、PS-7）との対応を示す記録は、提示された証拠にない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d12_supply_chain_meeting_minutes.md"
+   ],
+   "retrieve_ms": 393,
+   "gql": null
+  },
+  {
+   "id": "Q2",
+   "mode": "graph",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.5707838971945688,
+   "answer_items": [
+    "L-2409-T",
+    "C-0915〜C-0920",
+    "HX-220",
+    "C-0919〜C-0920",
+    "PCB-P2",
+    "P-2609-01〜P-2609-05",
+    "EWP-40",
+    "W40-26100〜W40-26350",
+    "ミズホ"
+   ],
+   "answer": "ミズホに至る経路は、金属粉が混入した樹脂HR-PBT9のロット L-2409-T → コネクタ HX-220 → ポンプ制御基板 PCB-P2 → 電動ウォーターポンプ EWP-40 → ミズホです。HX-220の該当成形ロット C-0915〜C-0920のうち、南海ポンプが受け入れた C-0919〜C-0920は、基板ロット P-2609-01〜P-2609-05を経て、ポンプのシリアル W40-26100〜W40-26350に組み込まれました。EWP-40はミズホの採用部品ですが、該当ポンプが実際にどの車両に搭載されたかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 17775,
+   "gql": [
+    "MATCH (m:`Material`)<-[r0:`lotOfMaterial`]-(l:`Lot`)<-[r1:`madeFromLot`]-(cl:`Lot`)-[r2:`lotOfComponent`]->(c:`Component`)-[r3:`componentOf`]->(u1:`Component`)-[r5:`installedIn`]->(v:`Vehicle`) WHERE l.name = 'L-2409-T' AND LOWER(v.name) = LOWER('ミズホ') RETURN m.name AS material, type(r0) AS material_relation, l.name AS resin_lot, type(r1) AS lot_relation, cl.name AS component_lot, type(r2) AS component_relation, c.name AS component, type(r3) AS unit1_relation, u1.name AS unit1, NULL AS unit2_relation, NULL AS unit2, type(r5) AS vehicle_relation, v.name AS vehicle UNION DISTINCT MATCH (m:`Material`)<-[r0:`lotOfMaterial`]-(l:`Lot`)<-[r1:`madeFromLot`]-(cl:`Lot`)-[r2:`lotOfComponent`]->(c:`Component`)-[r3:`componentOf`]->(u1:`Component`)-[r4:`componentOf`]->(u2:`Component`)-[r5:`installedIn`]->(v:`Vehicle`) WHERE l.name = 'L-2409-T' AND LOWER(v.name) = LOWER('ミズホ') RETURN m.name AS material, type(r0) AS material_relation, l.name AS resin_lot, type(r1) AS lot_relation, cl.name AS component_lot, type(r2) AS component_relation, c.name AS component, type(r3) AS unit1_relation, u1.name AS unit1, type(r4) AS unit2_relation, u2.name AS unit2, type(r5) AS vehicle_relation, v.name AS vehicle"
+   ]
+  },
+  {
+   "id": "Q2",
+   "mode": "graph",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.6702754005121728,
+   "answer_items": [
+    "HR-PBT9",
+    "HX-220",
+    "PCB-P2",
+    "EWP-40",
+    "ミズホ"
+   ],
+   "answer": "部品の連鎖は **L-2409-T → HR-PBT9 → HX-220 → PCB-P2 → EWP-40 → ミズホ** です。金属粉が混入した難燃性PBT樹脂HR-PBT9のロットL-2409-Tは、コネクタHX-220の成形ロットC-0915〜C-0920に使用されました。うちC-0919〜C-0920は制御基板PCB-P2（P-2609-01〜P-2609-05）に組み付けられ、電動ウォーターポンプEWP-40（W40-26100〜W40-26350）に搭載されました。ミズホはEWP-40を採用していますが、該当シリアルのポンプが実際にどの車両に搭載されたかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 16614,
+   "gql": [
+    "MATCH (lot:`Lot`)-[r1:`lotOfMaterial`]->(material:`Material`)<-[r2:`usesMaterial`]-(component:`Component`)-[r3:`componentOf`]->(unit1:`Component`)-[r4:`installedIn`]->(vehicle:`Vehicle`) WHERE lot.name = 'L-2409-T' AND LOWER(vehicle.name) = LOWER('ミズホ') RETURN DISTINCT lot.name AS lot_name, type(r1) AS lot_material_relation, material.name AS material_name, type(r2) AS component_material_relation, component.name AS component_name, type(r3) AS component_unit_relation, unit1.name AS unit1_name, NULL AS unit_unit_relation, NULL AS unit2_name, type(r4) AS vehicle_relation, vehicle.name AS vehicle_name UNION DISTINCT MATCH (lot:`Lot`)-[r1:`lotOfMaterial`]->(material:`Material`)<-[r2:`usesMaterial`]-(component:`Component`)-[r3:`componentOf`]->(unit1:`Component`)-[r4:`componentOf`]->(unit2:`Component`)-[r5:`installedIn`]->(vehicle:`Vehicle`) WHERE lot.name = 'L-2409-T' AND LOWER(vehicle.name) = LOWER('ミズホ') RETURN DISTINCT lot.name AS lot_name, type(r1) AS lot_material_relation, material.name AS material_name, type(r2) AS component_material_relation, component.name AS component_name, type(r3) AS component_unit_relation, unit1.name AS unit1_name, type(r4) AS unit_unit_relation, unit2.name AS unit2_name, type(r5) AS vehicle_relation, vehicle.name AS vehicle_name"
+   ]
+  },
+  {
+   "id": "Q2",
+   "mode": "graph",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.7144510582797994,
+   "answer_items": [
+    "L-2409-T",
+    "HR-PBT9",
+    "HX-220",
+    "PCB-P2",
+    "EWP-40",
+    "ミズホ"
+   ],
+   "answer": "部品構成上の連鎖は、金属粉が混入した難燃性PBT樹脂HR-PBT9のロットL-2409-T → コネクタHX-220 → ポンプ制御基板PCB-P2 → 電動ウォーターポンプEWP-40 → ハイブリッドSUV「ミズホ」です。対象樹脂で成形したHX-220のうちC-0919〜C-0920は、PCB-P2のP-2609-01〜P-2609-05を経てEWP-40のW40-26100〜W40-26350に組み込まれました。ミズホはEWP-40を採用していますが、該当シリアルのポンプが実際にミズホに搭載されたかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 14662,
+   "gql": [
+    "MATCH (l:`Lot`)-[r1:`lotOfMaterial`]->(m:`Material`)<-[r2:`usesMaterial`]-(c:`Component`)-[r3:`componentOf`]->(u1:`Component`)-[r4:`installedIn`]->(v:`Vehicle`) WHERE l.name = 'L-2409-T' AND LOWER(v.name) = LOWER('ミズホ') RETURN DISTINCT l.name AS lot_name, type(r1) AS lot_to_material, m.name AS material_name, type(r2) AS component_to_material, c.name AS component_name, type(r3) AS component_to_unit, u1.name AS unit_1_name, NULL AS unit_1_to_unit_2, NULL AS unit_2_name, type(r4) AS unit_to_vehicle, v.name AS vehicle_name UNION DISTINCT MATCH (l:`Lot`)-[r1:`lotOfMaterial`]->(m:`Material`)<-[r2:`usesMaterial`]-(c:`Component`)-[r3:`componentOf`]->(u1:`Component`)-[r4:`componentOf`]->(u2:`Component`)-[r5:`installedIn`]->(v:`Vehicle`) WHERE l.name = 'L-2409-T' AND LOWER(v.name) = LOWER('ミズホ') RETURN DISTINCT l.name AS lot_name, type(r1) AS lot_to_material, m.name AS material_name, type(r2) AS component_to_material, c.name AS component_name, type(r3) AS component_to_unit, u1.name AS unit_1_name, type(r4) AS unit_1_to_unit_2, u2.name AS unit_2_name, type(r5) AS unit_to_vehicle, v.name AS vehicle_name"
+   ]
+  },
+  {
+   "id": "Q3",
+   "mode": "search",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.927206101562486,
+   "answer_items": [
+    "瀬戸内電装株式会社",
+    "信州センサー技研株式会社"
+   ],
+   "answer": "証拠で確認できる一次サプライヤー（Tier1）は、瀬戸内電装株式会社と信州センサー技研株式会社の2社です。北陸化成株式会社が供給しているのは部品ではなく樹脂材料です。南海ポンプ製作所を含め、ほかに部品を直接納入している会社があるかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d04_setouchi_ecu_bom.md",
+    "d09_shinshu_sensor_spec.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 316,
+   "gql": null
+  },
+  {
+   "id": "Q3",
+   "mode": "search",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.914819586193248,
+   "answer_items": [
+    "瀬戸内電装株式会社",
+    "信州センサー技研株式会社"
+   ],
+   "answer": "証拠で確認できる一次サプライヤー（Tier1）は、瀬戸内電装株式会社（車載制御ユニット）と信州センサー技研株式会社（圧力センサー PS-7）の2社です。北陸化成株式会社が供給しているのは部品ではなく樹脂材料です。南海ポンプ製作所を含め、ほかに部品を直接納入している会社があるかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d04_setouchi_ecu_bom.md",
+    "d09_shinshu_sensor_spec.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 476,
+   "gql": null
+  },
+  {
+   "id": "Q3",
+   "mode": "search",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.9584434057039684,
+   "answer_items": [
+    "瀬戸内電装株式会社",
+    "信州センサー技研株式会社"
+   ],
+   "answer": "証拠で部品の直接納入を確認できるTier1は、瀬戸内電装株式会社（車載制御ユニット）と信州センサー技研株式会社（圧力センサーPS-7）の2社です。北陸化成株式会社の供給品は部品ではなく樹脂材料です。南海ポンプ製作所は会議への出席のみが確認でき、部品を直接納入しているかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d04_setouchi_ecu_bom.md",
+    "d09_shinshu_sensor_spec.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 382,
+   "gql": null
+  },
+  {
+   "id": "Q3",
+   "mode": "graph",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.7357314286450257,
+   "answer_items": [
+    "瀬戸内電装",
+    "信州センサー技研",
+    "北陸化成株式会社",
+    "南海ポンプ製作所"
+   ],
+   "answer": "証拠から確認できる一次サプライヤー（Tier1）は、瀬戸内電装、信州センサー技研、北陸化成株式会社、南海ポンプ製作所の4社です。北陸化成は内装用樹脂を直接供給しています。南海ポンプ製作所は、完成車メーカーへ直接納入するEWP-40が大和モビリティの「ミズホ」に採用されていることを資料の照合で確認しました。ほかに該当する会社があるかは証拠からは判断できません。",
+   "evidence_docs": [
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d09_shinshu_sensor_spec.md",
+    "d10_press_release_kaze.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 19305,
+   "gql": [
+    "MATCH (supplier:`Organization`)-[r:`suppliesTo`]->(manufacturer:`Organization`) WHERE LOWER(manufacturer.name) CONTAINS '大和モビリティ' RETURN DISTINCT supplier.name AS supplier_name, manufacturer.name AS manufacturer_name, type(r) AS evidence",
+    "MATCH (supplier:`Organization`)-[manufacturing:`manufactures`]->(product:`Component`)-[installation:`installedIn`]->(vehicle:`Vehicle`)<-[production:`producesVehicle`]-(manufacturer:`Organization`) WHERE LOWER(manufacturer.name) CONTAINS '大和モビリティ' RETURN DISTINCT supplier.name AS supplier_name, product.name AS product_name, vehicle.name AS vehicle_name, manufacturer.name AS manufacturer_name, manufacturing.parent_id AS manufacturing_document, installation.parent_id AS installation_document, production.parent_id AS vehicle_production_document"
+   ]
+  },
+  {
+   "id": "Q3",
+   "mode": "graph",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.5750818611340821,
+   "answer_items": [
+    "瀬戸内電装",
+    "信州センサー技研"
+   ],
+   "answer": "大和モビリティへの直接納入が確認できるのは、瀬戸内電装、信州センサー技研、北陸化成株式会社の3社です。ただし、部品そのものを直接納入しているのは前2社で、北陸化成の直接供給品は内装用樹脂です。南海ポンプ製作所のEWP-40はミズホに搭載されていますが、大和モビリティに直接納入しているかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d10_press_release_kaze.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 26191,
+   "gql": [
+    "MATCH (s:`Organization`)-[:`suppliesTo`]->(d:`Organization`) WHERE LOWER(d.name) CONTAINS '大和モビリティ' AND NOT LOWER(s.name) CONTAINS '東邦精密' AND NOT LOWER(s.name) CONTAINS 'tsk' RETURN DISTINCT s.name AS company_name, 'suppliesTo：大和モビリティへの直接納入' AS relationship_basis, NULL AS component_name UNION DISTINCT MATCH (s:`Organization`)-[:`suppliesTo`]->(d:`Organization`) WHERE LOWER(d.name) CONTAINS '大和モビリティ' AND (LOWER(s.name) CONTAINS '東邦精密' OR LOWER(s.name) CONTAINS 'tsk') RETURN DISTINCT '東邦精密工業（TSK）' AS company_name, 'suppliesTo：大和モビリティへの直接納入' AS relationship_basis, NULL AS component_name UNION DISTINCT MATCH (s:`Organization`)-[:`manufactures`]->(c:`Component`)-[:`installedIn`]->(v:`Vehicle`)<-[:`producesVehicle`]-(d:`Organization`) WHERE LOWER(d.name) CONTAINS '大和モビリティ' AND NOT LOWER(s.name) CONTAINS '東邦精密' AND NOT LOWER(s.name) CONTAINS 'tsk' RETURN DISTINCT s.name AS company_name, 'manufactures → installedIn ← producesVehicle：大和モビリティ車種の搭載部品メーカー' AS relationship_basis, c.name AS component_name UNION DISTINCT MATCH (s:`Organization`)-[:`manufactures`]->(c:`Component`)-[:`installedIn`]->(v:`Vehicle`)<-[:`producesVehicle`]-(d:`Organization`) WHERE LOWER(d.name) CONTAINS '大和モビリティ' AND (LOWER(s.name) CONTAINS '東邦精密' OR LOWER(s.name) CONTAINS 'tsk') RETURN DISTINCT '東邦精密工業（TSK）' AS company_name, 'manufactures → installedIn ← producesVehicle：大和モビリティ車種の搭載部品メーカー' AS relationship_basis, c.name AS component_name"
+   ]
+  },
+  {
+   "id": "Q3",
+   "mode": "graph",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.7650732263336154,
+   "answer_items": [
+    "瀬戸内電装株式会社",
+    "信州センサー技研株式会社"
+   ],
+   "answer": "大和モビリティ株式会社への部品の直接納入が確認できるTier1は、瀬戸内電装株式会社と信州センサー技研株式会社の2社です。南海ポンプ製作所のEWP-40は「ミズホ」に搭載されていますが、大和モビリティへの直接納入かは証拠からは判断できません。北陸化成株式会社が直接供給しているのは内装用樹脂で、部品ではありません。",
+   "evidence_docs": [
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d10_press_release_kaze.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 15991,
+   "gql": [
+    "MATCH (supplier:`Organization`)-[:`suppliesTo`]->(customer:`Organization`) WHERE LOWER(customer.name) CONTAINS '大和モビリティ' RETURN DISTINCT supplier.name AS company_name, customer.name AS customer_name, 'suppliesTo' AS relation, NULL AS component_name, NULL AS vehicle_name UNION ALL MATCH (supplier:`Organization`)-[:`manufactures`]->(component:`Component`)-[:`installedIn`]->(vehicle:`Vehicle`)<-[:`producesVehicle`]-(customer:`Organization`) WHERE LOWER(customer.name) CONTAINS '大和モビリティ' RETURN DISTINCT supplier.name AS company_name, customer.name AS customer_name, 'manufactures → installedIn ← producesVehicle（Tier1候補）' AS relation, component.name AS component_name, vehicle.name AS vehicle_name"
+   ]
+  },
+  {
+   "id": "Q4",
+   "mode": "search",
+   "trial": 0,
+   "error": null,
+   "correct": false,
+   "recall": 0.67,
+   "missing": [
+    "信州センサー"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.75,
+   "grounded": 0.9870174157931952,
+   "answer_items": [
+    "南海ポンプ製作所株式会社",
+    "瀬戸内電装株式会社"
+   ],
+   "answer": "証拠で確認できるTSKのコネクタ納入先は、南海ポンプ製作所株式会社（HX-220）と瀬戸内電装株式会社（HX-220、HX-210）の2社です。この2社以外にも納入しているかは、証拠からは判断できない。",
+   "evidence_docs": [
+    "d02_tsk_connector_spec.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 461,
+   "gql": null
+  },
+  {
+   "id": "Q4",
+   "mode": "search",
+   "trial": 1,
+   "error": null,
+   "correct": false,
+   "recall": 0.67,
+   "missing": [
+    "信州センサー"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.75,
+   "grounded": 0.9885599737005958,
+   "answer_items": [
+    "南海ポンプ製作所株式会社",
+    "瀬戸内電装株式会社"
+   ],
+   "answer": "証拠で確認できるTSK（東邦精密工業株式会社）のコネクタ納入先は、南海ポンプ製作所株式会社（HX-220）と瀬戸内電装株式会社（HX-220、HX-210）の2社です。このほかに納入先があるかは、証拠からは判断できません。",
+   "evidence_docs": [
+    "d02_tsk_connector_spec.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 328,
+   "gql": null
+  },
+  {
+   "id": "Q4",
+   "mode": "search",
+   "trial": 2,
+   "error": null,
+   "correct": false,
+   "recall": 0.67,
+   "missing": [
+    "信州センサー"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.75,
+   "grounded": 0.9877338375660557,
+   "answer_items": [
+    "瀬戸内電装株式会社",
+    "南海ポンプ製作所株式会社"
+   ],
+   "answer": "証拠で確認できるTSK（東邦精密工業株式会社）のコネクタ納入先は、瀬戸内電装株式会社（HX-220、HX-210）と南海ポンプ製作所株式会社（HX-220）の2社です。ほかに納入先があるかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d02_tsk_connector_spec.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 160,
+   "gql": null
+  },
+  {
+   "id": "Q4",
+   "mode": "graph",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.48022641944603456,
+   "answer_items": [
+    "瀬戸内電装株式会社",
+    "南海ポンプ製作所株式会社",
+    "信州センサー技研株式会社"
+   ],
+   "answer": "証拠で確認できるTSK（東邦精密工業株式会社）のコネクタ直接納入先は、瀬戸内電装株式会社、南海ポンプ製作所株式会社、信州センサー技研株式会社の3社です。この3社以外にも納入しているかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 21388,
+   "gql": [
+    "MATCH (supplier:`Organization`)-[:`suppliesTo`]->(recipient:`Organization`), (supplier)-[:`manufactures`]->(connector:`Component`) WHERE (LOWER(supplier.name) CONTAINS 'tsk' OR LOWER(supplier.name) CONTAINS '東邦精密') AND (LOWER(connector.name) CONTAINS 'コネクタ' OR connector.name = 'HX-220') RETURN DISTINCT supplier.name AS supplier_name, recipient.name AS recipient_name, connector.name AS connector_name, 'suppliesTo（直接納入先）・manufactures（対象コネクタ）' AS relationship_basis UNION ALL MATCH (supplier:`Organization`)-[:`manufactures`]->(connector:`Component`)-[:`installedIn`]->(vehicle:`Vehicle`)<-[:`producesVehicle`]-(recipient:`Organization`) WHERE (LOWER(supplier.name) CONTAINS 'tsk' OR LOWER(supplier.name) CONTAINS '東邦精密') AND (LOWER(connector.name) CONTAINS 'コネクタ' OR connector.name = 'HX-220') RETURN DISTINCT supplier.name AS supplier_name, recipient.name AS recipient_name, connector.name AS connector_name, 'manufactures→コネクタ→installedIn←producesVehicle（完成車メーカーとの関係）' AS relationship_basis"
+   ]
+  },
+  {
+   "id": "Q4",
+   "mode": "graph",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9839419557628274,
+   "answer_items": [
+    "南海ポンプ製作所株式会社",
+    "瀬戸内電装株式会社",
+    "信州センサー技研株式会社"
+   ],
+   "answer": "証拠で確認できるTSK（東邦精密工業株式会社）のコネクタ納入先は、南海ポンプ製作所株式会社、瀬戸内電装株式会社、信州センサー技研株式会社の3社です。「南海ポンプ製作所」は同社の略称として重複を除いています。この3社以外にも納入先があるかは、証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 20628,
+   "gql": [
+    "MATCH (source:`Organization`)-[:`manufactures`]->(connector:`Component`), (source)-[:`suppliesTo`]->(recipient:`Organization`) WHERE (LOWER(source.name) CONTAINS 'tsk' OR LOWER(source.name) CONTAINS '東邦精密') AND (LOWER(connector.name) CONTAINS 'コネクタ' OR connector.name = 'HX-220') RETURN DISTINCT connector.name AS connector_name, recipient.name AS recipient_name, 'suppliesTo' AS relationship_basis UNION ALL MATCH (source:`Organization`)-[:`manufactures`]->(connector:`Component`)-[:`installedIn`]->(vehicle:`Vehicle`)<-[:`producesVehicle`]-(recipient:`Organization`) WHERE (LOWER(source.name) CONTAINS 'tsk' OR LOWER(source.name) CONTAINS '東邦精密') AND (LOWER(connector.name) CONTAINS 'コネクタ' OR connector.name = 'HX-220') RETURN DISTINCT connector.name AS connector_name, recipient.name AS recipient_name, 'manufactures → installedIn ← producesVehicle' AS relationship_basis"
+   ]
+  },
+  {
+   "id": "Q4",
+   "mode": "graph",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.8697177971620095,
+   "answer_items": [
+    "瀬戸内電装株式会社",
+    "信州センサー技研株式会社",
+    "南海ポンプ製作所株式会社"
+   ],
+   "answer": "証拠で確認できるTSK（東邦精密工業株式会社）のコネクタ直接納入先は、瀬戸内電装株式会社、信州センサー技研株式会社、南海ポンプ製作所株式会社の3社です。この3社以外にも納入先があるかは、証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 44714,
+   "gql": [
+    "MATCH (supplier:`Organization`)-[:`manufactures`]->(connector:`Component`), (supplier)-[:`suppliesTo`]->(customer:`Organization`) WHERE (LOWER(supplier.name) CONTAINS 'tsk' OR LOWER(supplier.name) CONTAINS '東邦精密') AND (LOWER(connector.name) CONTAINS 'コネクタ' OR connector.name = 'HX-220') RETURN DISTINCT supplier.name AS supplier_name, connector.name AS connector_name, customer.name AS customer_name, 'manufactures + suppliesTo（会社間の直接供給関係）' AS relationship_basis UNION ALL MATCH (supplier:`Organization`)-[:`manufactures`]->(connector:`Component`)-[:`installedIn`]->(vehicle:`Vehicle`)<-[:`producesVehicle`]-(customer:`Organization`) WHERE (LOWER(supplier.name) CONTAINS 'tsk' OR LOWER(supplier.name) CONTAINS '東邦精密') AND (LOWER(connector.name) CONTAINS 'コネクタ' OR connector.name = 'HX-220') RETURN DISTINCT supplier.name AS supplier_name, connector.name AS connector_name, customer.name AS customer_name, 'manufactures → installedIn ← producesVehicle（搭載車種の完成車メーカー）' AS relationship_basis",
+    "MATCH (supplier:`Organization`)-[:`manufactures`]->(connector:`Component`)-[:`installedIn`]->(vehicle:`Vehicle`)<-[:`producesVehicle`]-(manufacturer:`Organization`) WHERE (LOWER(supplier.name) CONTAINS 'tsk' OR LOWER(supplier.name) CONTAINS '東邦精密') AND (connector.name STARTS WITH 'HX-' OR LOWER(connector.name) CONTAINS 'コネクタ') RETURN DISTINCT manufacturer.name AS manufacturer_name, connector.name AS connector_name, vehicle.name AS vehicle_name"
+   ]
+  },
+  {
+   "id": "Q5",
+   "mode": "search",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.67,
+   "grounded": 0.989600399590121,
+   "answer_items": [
+    "佐藤 美咲"
+   ],
+   "answer": "最終判断の責任者は、大和モビリティ株式会社 品質保証部長の佐藤 美咲です。連絡会議事録では、材料・部品に起因する不具合について、同部長が影響車種を特定し、出荷可否とリコール届出の要否を判断すると定めています。INC-2609の具体的な影響車種は証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d07_yamato_production_plan.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 386,
+   "gql": null
+  },
+  {
+   "id": "Q5",
+   "mode": "search",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.67,
+   "grounded": 0.9914840163244053,
+   "answer_items": [
+    "佐藤 美咲"
+   ],
+   "answer": "最終判断責任者は、大和モビリティ株式会社の品質保証部長、佐藤 美咲です。品質連絡会の議事録では、部品・材料起因の不具合について、出荷可否の最終判断とリコール届出の要否判断を同部長が担うと定めています。INC-2609の具体的な影響車種名は、証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d07_yamato_production_plan.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 430,
+   "gql": null
+  },
+  {
+   "id": "Q5",
+   "mode": "search",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.67,
+   "grounded": 0.9896238214491473,
+   "answer_items": [
+    "佐藤 美咲"
+   ],
+   "answer": "最終判断の責任者は、大和モビリティ株式会社の品質保証部長、佐藤 美咲氏です。品質連絡会の議事録では、同部長が影響車種を特定し、出荷可否とリコール届出の要否を判断すると定めています。具体的な影響車種は、証拠からは判断できないです。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d07_yamato_production_plan.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 162,
+   "gql": null
+  },
+  {
+   "id": "Q5",
+   "mode": "graph",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.8813145238413554,
+   "answer_items": [
+    "佐藤 美咲"
+   ],
+   "answer": "最終判断責任者は、大和モビリティ株式会社 品質保証部長の佐藤 美咲です。INC-2609の影響車種であるソラリスとミズホについて、出荷可否とリコール届出の要否を判断します。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d10_press_release_kaze.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 44012,
+   "gql": [
+    "MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`installedIn`]->(v:`Vehicle`)-[:`assembledAt`]->(f:`Facility`)<-[:`responsibleFor`]-(p:`Person`)-[:`worksFor`]->(o:`Organization`), (c)-[:`usesMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, m.name AS material, l.name AS affected_lot, c.name AS component, u1.name AS unit_1, null AS unit_2, v.name AS vehicle, p.name AS responsible_person, o.name AS responsible_person_organization UNION ALL MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`componentOf`]->(u2:`Component`)-[:`installedIn`]->(v:`Vehicle`)-[:`assembledAt`]->(f:`Facility`)<-[:`responsibleFor`]-(p:`Person`)-[:`worksFor`]->(o:`Organization`), (c)-[:`usesMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, m.name AS material, l.name AS affected_lot, c.name AS component, u1.name AS unit_1, u2.name AS unit_2, v.name AS vehicle, p.name AS responsible_person, o.name AS responsible_person_organization",
+    "MATCH (m:`Material`)<-[:`usesMaterial`]-(c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE m.name = 'HR-PBT9' RETURN DISTINCT m.name AS source_name, c.name AS component_name, 1 AS componentOf_depth, u.name AS installed_component_name, v.name AS vehicle_name UNION ALL MATCH (m:`Material`)<-[:`usesMaterial`]-(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`componentOf`]->(u2:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE m.name = 'HR-PBT9' RETURN DISTINCT m.name AS source_name, c.name AS component_name, 2 AS componentOf_depth, u2.name AS installed_component_name, v.name AS vehicle_name UNION ALL MATCH (l:`Lot`)<-[:`madeFromLot`]-(downstream:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE l.name = 'L-2409-T' RETURN DISTINCT l.name AS source_name, c.name AS component_name, 1 AS componentOf_depth, u.name AS installed_component_name, v.name AS vehicle_name UNION ALL MATCH (l:`Lot`)<-[:`madeFromLot`]-(downstream:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`componentOf`]->(u2:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE l.name = 'L-2409-T' RETURN DISTINCT l.name AS source_name, c.name AS component_name, 2 AS componentOf_depth, u2.name AS installed_component_name, v.name AS vehicle_name"
+   ]
+  },
+  {
+   "id": "Q5",
+   "mode": "graph",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.67,
+   "grounded": 0.989210670950228,
+   "answer_items": [
+    "佐藤 美咲"
+   ],
+   "answer": "最終判断の責任者は、大和モビリティ株式会社の品質保証部長、佐藤 美咲です。品質連絡会の議事録では、部品・材料に起因する不具合について、影響車種の特定、出荷可否の最終判断、リコール届出の要否判断を同部長が担うと定めています。具体的な影響車種名は証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d04_setouchi_ecu_bom.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 71671,
+   "gql": [
+    "MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`), (l)-[:`lotOfComponent`]->(c:`Component`), (c)-[:`componentOf`]->(u:`Component`), (u)-[:`installedIn`]->(v:`Vehicle`), (o:`Organization`)-[:`producesVehicle`]->(v) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, v.name AS vehicle, o.name AS organization, '完成車メーカー' AS relationship, NULL AS responsible_person UNION ALL MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`), (l)-[:`lotOfComponent`]->(c:`Component`), (c)-[:`componentOf`]->(u1:`Component`), (u1)-[:`componentOf`]->(u2:`Component`), (u2)-[:`installedIn`]->(v:`Vehicle`), (o:`Organization`)-[:`producesVehicle`]->(v) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, v.name AS vehicle, o.name AS organization, '完成車メーカー' AS relationship, NULL AS responsible_person UNION ALL MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`), (l)-[:`lotOfComponent`]->(c:`Component`), (c)-[:`componentOf`]->(u:`Component`), (u)-[:`installedIn`]->(v:`Vehicle`), (v)-[:`assembledAt`]->(f:`Facility`), (p:`Person`)-[:`responsibleFor`]->(f), (p)-[:`worksFor`]->(o:`Organization`) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, v.name AS vehicle, o.name AS organization, '組立工場責任者（出荷可否・リコール要否の最終判断権限はスキーマに定義なし）' AS relationship, p.name AS responsible_person UNION ALL MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`), (l)-[:`lotOfComponent`]->(c:`Component`), (c)-[:`componentOf`]->(u1:`Component`), (u1)-[:`componentOf`]->(u2:`Component`), (u2)-[:`installedIn`]->(v:`Vehicle`), (v)-[:`assembledAt`]->(f:`Facility`), (p:`Person`)-[:`responsibleFor`]->(f), (p)-[:`worksFor`]->(o:`Organization`) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, v.name AS vehicle, o.name AS organization, '組立工場責任者（出荷可否・リコール要否の最終判断権限はスキーマに定義なし）' AS relationship, p.name AS responsible_person UNION ALL MATCH (i:`Incident`)-[:`affectsLot`]->(source:`Lot`), (source)<-[]-{1,3}(l:`Lot`), (l)-[:`lotOfComponent`]->(c:`Component`), (c)-[:`componentOf`]->(u:`Component`), (u)-[:`installedIn`]->(v:`Vehicle`), (o:`Organization`)-[:`producesVehicle`]->(v) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, v.name AS vehicle, o.name AS organization, '完成車メーカー' AS relationship, NULL AS responsible_person UNION ALL MATCH (i:`Incident`)-[:`affectsLot`]->(source:`Lot`), (source)<-[]-{1,3}(l:`Lot`), (l)-[:`lotOfComponent`]->(c:`Component`), (c)-[:`componentOf`]->(u1:`Component`), (u1)-[:`componentOf`]->(u2:`Component`), (u2)-[:`installedIn`]->(v:`Vehicle`), (o:`Organization`)-[:`producesVehicle`]->(v) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, v.name AS vehicle, o.name AS organization, '完成車メーカー' AS relationship, NULL AS responsible_person UNION ALL MATCH (i:`Incident`)-[:`affectsLot`]->(source:`Lot`), (source)<-[]-{1,3}(l:`Lot`), (l)-[:`lotOfComponent`]->(c:`Component`), (c)-[:`componentOf`]->(u:`Component`), (u)-[:`installedIn`]->(v:`Vehicle`), (v)-[:`assembledAt`]->(f:`Facility`), (p:`Person`)-[:`responsibleFor`]->(f), (p)-[:`worksFor`]->(o:`Organization`) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, v.name AS vehicle, o.name AS organization, '組立工場責任者（出荷可否・リコール要否の最終判断権限はスキーマに定義なし）' AS relationship, p.name AS responsible_person UNION ALL MATCH (i:`Incident`)-[:`affectsLot`]->(source:`Lot`), (source)<-[]-{1,3}(l:`Lot`), (l)-[:`lotOfComponent`]->(c:`Component`), (c)-[:`componentOf`]->(u1:`Component`), (u1)-[:`componentOf`]->(u2:`Component`), (u2)-[:`installedIn`]->(v:`Vehicle`), (v)-[:`assembledAt`]->(f:`Facility`), (p:`Person`)-[:`responsibleFor`]->(f), (p)-[:`worksFor`]->(o:`Organization`) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, v.name AS vehicle, o.name AS organization, '組立工場責任者（出荷可否・リコール要否の最終判断権限はスキーマに定義なし）' AS relationship, p.name AS responsible_person"
+   ]
+  },
+  {
+   "id": "Q5",
+   "mode": "graph",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9301332564510152,
+   "answer_items": [
+    "佐藤 美咲"
+   ],
+   "answer": "最終判断の責任者は、大和モビリティ株式会社 品質保証部長の佐藤 美咲です。INC-2609の影響を受ける「ソラリス」と「ミズホ」について、出荷可否とリコール届出の要否を判断します。実際の判断結果は証拠からは判断できません。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 28483,
+   "gql": [
+    "MATCH (i:`Incident`)-[:`affectsLot`]->(ml:`Lot`)<-[:`madeFromLot`]-(cl:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`)<-[:`producesVehicle`]-(o:`Organization`)<-[:`worksFor`]-(p:`Person`), (ml)-[:`lotOfMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, m.name AS material, ml.name AS material_lot, cl.name AS component_lot, c.name AS component, null AS intermediate_component, u.name AS installed_unit, v.name AS vehicle, p.name AS responsible_person, o.name AS related_organization UNION DISTINCT MATCH (i:`Incident`)-[:`affectsLot`]->(ml:`Lot`)<-[:`madeFromLot`]-(cl:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(mid:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`)<-[:`producesVehicle`]-(o:`Organization`)<-[:`worksFor`]-(p:`Person`), (ml)-[:`lotOfMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, m.name AS material, ml.name AS material_lot, cl.name AS component_lot, c.name AS component, mid.name AS intermediate_component, u.name AS installed_unit, v.name AS vehicle, p.name AS responsible_person, o.name AS related_organization"
+   ]
+  },
+  {
+   "id": "Q6",
+   "mode": "search",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.998158789605803,
+   "answer_items": [
+    "E-1001〜E-1040"
+   ],
+   "answer": "対象のECU-K5出荷ロットは **E-1001〜E-1040（計4,000台分）** です。汚染された樹脂を使用したHX-220の成形ロットC-0915〜C-0918が組み込まれています。E-1041以降は別ロットのコネクタを使用しており、対象外です。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d04_setouchi_ecu_bom.md",
+    "d06_yamato_vehicle_parts.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md"
+   ],
+   "retrieve_ms": 447,
+   "gql": null
+  },
+  {
+   "id": "Q6",
+   "mode": "search",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.9975382005711043,
+   "answer_items": [
+    "E-1001〜E-1040"
+   ],
+   "answer": "対象のECU-K5出荷ロットは **E-1001〜E-1040（計4,000台分）** です。汚染された樹脂ロットを使用したHX-220コネクタ（成形ロットC-0915〜C-0918）が組み込まれています。E-1041以降は別ロットのコネクタを使用しているため対象外です。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d04_setouchi_ecu_bom.md",
+    "d06_yamato_vehicle_parts.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md"
+   ],
+   "retrieve_ms": 380,
+   "gql": null
+  },
+  {
+   "id": "Q6",
+   "mode": "search",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.9981161638745066,
+   "answer_items": [
+    "E-1001〜E-1040"
+   ],
+   "answer": "対象となる ECU-K5 の出荷ロットは **E-1001〜E-1040（計4,000台分）**です。汚染樹脂を使用した HX-220 の成形ロット C-0915〜C-0918 が組み込まれています。E-1041以降は別ロットのコネクタを使用しているため、対象外です。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d04_setouchi_ecu_bom.md",
+    "d06_yamato_vehicle_parts.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md"
+   ],
+   "retrieve_ms": 421,
+   "gql": null
+  },
+  {
+   "id": "Q6",
+   "mode": "graph",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.3621993047204536,
+   "answer_items": [
+    "E-1001〜E-1040"
+   ],
+   "answer": "対象の ECU-K5 出荷ロットは **E-1001〜E-1040（計4,000台分）**です。金属粉が混入した樹脂ロット L-2409-T を使用した HX-220 のうち、ECU-K5 への組み込みが確認された成形ロットは C-0915〜C-0918 です。E-1041 以降は別ロットのコネクタを使用しており、対象外です。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 32713,
+   "gql": [
+    "MATCH (incident:`Incident`)-[affected:`affectsLot`]->(resinLot:`Lot`)<-[connectorOrigin:`madeFromLot`]-(connectorLot:`Lot`)-[:`lotOfComponent`]->(connector:`Component`)-[incorporation:`componentOf`]->(ecu:`Component`)<-[ecuLotEvidence:`lotOfComponent`]-(ecuLot:`Lot`), (resinLot)-[:`lotOfMaterial`]->(resin:`Material`) WHERE ecu.name = 'ECU-K5' RETURN DISTINCT incident.name AS incident, resin.name AS resin, resinLot.name AS contaminated_resin_lot, connectorLot.name AS connector_lot, connector.name AS connector, ecu.name AS ecu, ecuLot.name AS ecu_shipping_lot_range, affected.chunk_id AS contamination_evidence, connectorOrigin.chunk_id AS connector_origin_evidence, incorporation.chunk_id AS incorporation_evidence, ecuLotEvidence.chunk_id AS ecu_shipping_lot_evidence"
+   ]
+  },
+  {
+   "id": "Q6",
+   "mode": "graph",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.8962252536369495,
+   "answer_items": [
+    "E-1001〜E-1040"
+   ],
+   "answer": "対象の ECU-K5 出荷ロットは **E-1001〜E-1040（計4,000台分）** です。金属粉が混入した樹脂ロット L-2409-T を使用した HX-220 のうち、成形ロット C-0915〜C-0918 が組み込まれています。E-1041 以降は別ロットのコネクタを使用しているため対象外です。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 39987,
+   "gql": [
+    "MATCH (i:`Incident`)-[r1:`affectsLot`]->(resinLot:`Lot`)<-[r3:`madeFromLot`]-(connectorLot:`Lot`)-[r4:`lotOfComponent`]->(connector:`Component`)-[r6:`componentOf`]->(ecu:`Component`)<-[r8:`lotOfComponent`]-(ecuLot:`Lot`), (resinLot)-[r2:`lotOfMaterial`]->(resin:`Material`), (connector)-[r5:`usesMaterial`]->(resin) WHERE ecu.name = 'ECU-K5' RETURN DISTINCT resinLot.name AS resin_lot, connector.name AS connector, ecu.name AS ecu, ecuLot.name AS ecu_shipping_lot_range, r1.parent_id AS affects_lot_document, r1.chunk_id AS affects_lot_chunk, r2.parent_id AS resin_lot_document, r2.chunk_id AS resin_lot_chunk, r3.parent_id AS connector_lot_source_document, r3.chunk_id AS connector_lot_source_chunk, r4.parent_id AS connector_lot_document, r4.chunk_id AS connector_lot_chunk, r5.parent_id AS material_usage_document, r5.chunk_id AS material_usage_chunk, r6.parent_id AS ecu_incorporation_document, r6.chunk_id AS ecu_incorporation_chunk, r8.parent_id AS ecu_shipping_lot_document, r8.chunk_id AS ecu_shipping_lot_chunk"
+   ]
+  },
+  {
+   "id": "Q6",
+   "mode": "graph",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9548395166893715,
+   "answer_items": [
+    "E-1001〜E-1040"
+   ],
+   "answer": "対象のECU-K5の出荷ロットは **E-1001〜E-1040（計4,000台分）** です。金属粉が混入した樹脂ロット L-2409-T を使用したコネクタ HX-220 のうち、ECU-K5への組み付けが確認されたのは成形ロット C-0915〜C-0918 です。E-1041以降は対象外です。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d08_mail_setouchi_to_yamato.md"
+   ],
+   "retrieve_ms": 21113,
+   "gql": [
+    "MATCH (i:`Incident`)-[affected:`affectsLot`]->(material_lot:`Lot`)<-[connector_origin:`madeFromLot`]-(connector_lot:`Lot`)-[connector_lot_binding:`lotOfComponent`]->(connector:`Component`)-[incorporation:`componentOf`]->(ecu:`Component`)<-[ecu_lot_binding:`lotOfComponent`]-(ecu_lot:`Lot`), (material_lot)-[material_binding:`lotOfMaterial`]->(material:`Material`) WHERE ecu.name = 'ECU-K5' RETURN DISTINCT material_lot.name AS material_lot, connector.name AS connector_part_number, connector_lot.name AS connector_lot, ecu.name AS ecu, ecu_lot.name AS ecu_shipping_lot_range, affected.chunk_id AS contamination_evidence, material_binding.chunk_id AS material_lot_evidence, connector_origin.chunk_id AS connector_origin_evidence, connector_lot_binding.chunk_id AS connector_lot_evidence, incorporation.chunk_id AS incorporation_evidence, ecu_lot_binding.chunk_id AS ecu_lot_evidence"
+   ]
+  },
+  {
+   "id": "Q7",
+   "mode": "search",
+   "trial": 0,
+   "error": null,
+   "correct": false,
+   "recall": 0.0,
+   "missing": [
+    "受けない"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.6779768145672896,
+   "answer_items": [],
+   "answer": "カゼがINC-2609の影響を受けるかは、証拠からは判断できない。事故報告書では、金属粉の混入は難燃性PBT樹脂HR-PBT9のロットL-2409-Tに限定され、出荷先での用途は不明とされている。カゼ改良モデルの内装に使われるHR-BIO3は別材料であり、カゼの電装部品ECU-K3・PS-7に当該ロットが使われたかは確認できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d10_press_release_kaze.md",
+    "d13_recall_regulation_training.md"
+   ],
+   "retrieve_ms": 341,
+   "gql": null
+  },
+  {
+   "id": "Q7",
+   "mode": "search",
+   "trial": 1,
+   "error": null,
+   "correct": false,
+   "recall": 0.0,
+   "missing": [
+    "受けない"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.759910133638676,
+   "answer_items": [],
+   "answer": "軽EV「カゼ」がINC-2609の影響を受けるかは、証拠からは判断できない。金属粉の混入が確認されたのは、浜松工場向けに出荷された難燃性PBT樹脂「HR-PBT9」のロット「L-2409-T」だが、出荷先での用途は不明。カゼの主要電装部品「ECU-K3」「PS-7」への当該ロットの使用は確認できず、改良モデルの内装に採用された「HR-BIO3」は事故対象とは別の樹脂である。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d10_press_release_kaze.md",
+    "d13_recall_regulation_training.md"
+   ],
+   "retrieve_ms": 410,
+   "gql": null
+  },
+  {
+   "id": "Q7",
+   "mode": "search",
+   "trial": 2,
+   "error": null,
+   "correct": false,
+   "recall": 0.0,
+   "missing": [
+    "受けない"
+   ],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.5,
+   "grounded": 0.4042292779195824,
+   "answer_items": [],
+   "answer": "軽EV「カゼ」がINC-2609の影響を受けるかは、証拠からは判断できない。金属粉混入はHR-PBT9のロットL-2409-Tに限定され、浜松工場へ出荷されたが、使用先の部品は不明。カゼの改良モデルの内装材HR-BIO3は事故対象とは別の樹脂で、主要電装部品ECU-K3・PS-7に当該ロットが使われたかも確認できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d10_press_release_kaze.md",
+    "d13_recall_regulation_training.md"
+   ],
+   "retrieve_ms": 392,
+   "gql": null
+  },
+  {
+   "id": "Q7",
+   "mode": "graph",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.8089725474630429,
+   "answer_items": [],
+   "answer": "いいえ。確認できる部品・材料の範囲では、軽EV「カゼ」はINC-2609の対象外です。異物混入はHR-PBT9のロットL-2409-Tに限られ、HX-220の成形ロットC-0915〜C-0920に使用されました。カゼのECU-K3とPS-7は、対象外のHR-PBT7を使うHX-210を採用しています。改良モデルの内装材HR-BIO3も、同じ富山工場で生産されますが、事故対象とは別の材料です。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d10_press_release_kaze.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 30995,
+   "gql": [
+    "MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`)-[:`lotOfMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, m.name AS material, l.name AS affected_lot, NULL AS component_lot, NULL AS component, NULL AS intermediate_unit, NULL AS installed_unit, NULL AS vehicle UNION DISTINCT MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`)<-[:`madeFromLot`]-(cl:`Lot`)-[:`lotOfComponent`]->(c:`Component`), (l)-[:`lotOfMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' RETURN DISTINCT i.name AS incident, m.name AS material, l.name AS affected_lot, cl.name AS component_lot, c.name AS component, NULL AS intermediate_unit, NULL AS installed_unit, NULL AS vehicle UNION DISTINCT MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`)<-[:`madeFromLot`]-(cl:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`), (l)-[:`lotOfMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' AND LOWER(v.name) = LOWER('カゼ') RETURN DISTINCT i.name AS incident, m.name AS material, l.name AS affected_lot, cl.name AS component_lot, c.name AS component, NULL AS intermediate_unit, u.name AS installed_unit, v.name AS vehicle UNION DISTINCT MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`)<-[:`madeFromLot`]-(cl:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`componentOf`]->(u2:`Component`)-[:`installedIn`]->(v:`Vehicle`), (l)-[:`lotOfMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' AND LOWER(v.name) = LOWER('カゼ') RETURN DISTINCT i.name AS incident, m.name AS material, l.name AS affected_lot, cl.name AS component_lot, c.name AS component, u1.name AS intermediate_unit, u2.name AS installed_unit, v.name AS vehicle",
+    "MATCH (c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE c.name = 'HX-220' RETURN DISTINCT 'HX-220搭載車種' AS category, c.name AS connector_name, u.name AS unit_name, v.name AS vehicle_name, null AS material_name UNION DISTINCT MATCH (c:`Component`)-[:`componentOf`]->(intermediate:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE c.name = 'HX-220' RETURN DISTINCT 'HX-220搭載車種' AS category, c.name AS connector_name, u.name AS unit_name, v.name AS vehicle_name, null AS material_name UNION DISTINCT MATCH (m:`Material`)<-[:`usesMaterial`]-(c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE LOWER(v.name) = LOWER('カゼ') RETURN DISTINCT 'カゼのユニット・構成コネクタ・材料' AS category, c.name AS connector_name, u.name AS unit_name, v.name AS vehicle_name, m.name AS material_name"
+   ]
+  },
+  {
+   "id": "Q7",
+   "mode": "graph",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.7671825972967454,
+   "answer_items": [],
+   "answer": "いいえ。証拠で確認できる範囲では、軽EV「カゼ」はINC-2609の影響対象外です。異物が混入したHR-PBT9のロットL-2409-Tは、HX-220の成形ロットC-0915〜C-0920に使われました。グラフ上でHX-220が到達する車種はソラリスとミズホです。カゼ搭載のECU-K3とPS-7は、事故対象外のHR-PBT7を使うHX-210を採用しています。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d10_press_release_kaze.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 40140,
+   "gql": [
+    "MATCH (i:`Incident`)-[:`affectsLot`]->(ml:`Lot`)-[:`lotOfMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' RETURN DISTINCT 'affected_material' AS category, i.name AS incident, m.name AS material, ml.name AS material_lot, null AS component_lot, null AS component, null AS first_parent_component, null AS installed_component, null AS vehicle, null AS componentOf_depth UNION DISTINCT MATCH (i:`Incident`)-[:`affectsLot`]->(ml:`Lot`)<-[:`madeFromLot`]-(cl:`Lot`)-[:`lotOfComponent`]->(c:`Component`) WHERE i.name = 'INC-2609' RETURN DISTINCT 'affected_component' AS category, i.name AS incident, null AS material, ml.name AS material_lot, cl.name AS component_lot, c.name AS component, null AS first_parent_component, null AS installed_component, null AS vehicle, null AS componentOf_depth UNION DISTINCT MATCH (i:`Incident`)-[:`affectsLot`]->(ml:`Lot`)<-[:`madeFromLot`]-(cl:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE i.name = 'INC-2609' AND LOWER(v.name) = LOWER('カゼ') RETURN DISTINCT 'impact_path' AS category, i.name AS incident, null AS material, ml.name AS material_lot, cl.name AS component_lot, c.name AS component, u.name AS first_parent_component, u.name AS installed_component, v.name AS vehicle, 1 AS componentOf_depth UNION DISTINCT MATCH (i:`Incident`)-[:`affectsLot`]->(ml:`Lot`)<-[:`madeFromLot`]-(cl:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`componentOf`]->(t:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE i.name = 'INC-2609' AND LOWER(v.name) = LOWER('カゼ') RETURN DISTINCT 'impact_path' AS category, i.name AS incident, null AS material, ml.name AS material_lot, cl.name AS component_lot, c.name AS component, u.name AS first_parent_component, t.name AS installed_component, v.name AS vehicle, 2 AS componentOf_depth",
+    "MATCH (c:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE LOWER(v.name) = LOWER('カゼ') RETURN DISTINCT 'installedIn' AS category, c.name AS component_name, v.name AS vehicle_name UNION DISTINCT MATCH (c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE LOWER(v.name) = LOWER('カゼ') RETURN DISTINCT 'componentOf 1段' AS category, c.name AS component_name, v.name AS vehicle_name UNION DISTINCT MATCH (c:`Component`)-[:`componentOf`]->(m:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE LOWER(v.name) = LOWER('カゼ') RETURN DISTINCT 'componentOf 2段' AS category, c.name AS component_name, v.name AS vehicle_name UNION DISTINCT MATCH (c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE c.name = 'HX-220' RETURN DISTINCT 'HX-220 到達車種' AS category, c.name AS component_name, v.name AS vehicle_name UNION DISTINCT MATCH (c:`Component`)-[:`componentOf`]->(m:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE c.name = 'HX-220' RETURN DISTINCT 'HX-220 到達車種' AS category, c.name AS component_name, v.name AS vehicle_name"
+   ]
+  },
+  {
+   "id": "Q7",
+   "mode": "graph",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.4238406389960059,
+   "answer_items": [],
+   "answer": "いいえ。証拠で確認できる範囲では、軽EV「カゼ」はINC-2609の直接の影響対象外です。金属粉の混入は富山工場のHR-PBT9（ロットL-2409-T）に限定されています。カゼのECU-K3とPS-7は、事故の影響がない新潟工場製HR-PBT7を使うHX-210を採用しています。改良モデルの内装材HR-BIO3も富山工場製ですが、対象の樹脂とは別です。生産・出荷への間接的な影響は証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d10_press_release_kaze.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 48140,
+   "gql": [
+    "MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`installedIn`]->(v:`Vehicle`), (c)-[:`usesMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' AND LOWER(v.name) = LOWER('カゼ') RETURN DISTINCT i.name AS incident, m.name AS material, l.name AS affected_lot, c.name AS component, u1.name AS upper_component_1, NULL AS upper_component_2, v.name AS vehicle, 1 AS componentOf_hops UNION ALL MATCH (i:`Incident`)-[:`affectsLot`]->(l:`Lot`)-[:`lotOfComponent`]->(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`componentOf`]->(u2:`Component`)-[:`installedIn`]->(v:`Vehicle`), (c)-[:`usesMaterial`]->(m:`Material`) WHERE i.name = 'INC-2609' AND LOWER(v.name) = LOWER('カゼ') RETURN DISTINCT i.name AS incident, m.name AS material, l.name AS affected_lot, c.name AS component, u1.name AS upper_component_1, u2.name AS upper_component_2, v.name AS vehicle, 2 AS componentOf_hops",
+    "MATCH (m:`Material`)<-[:`usesMaterial`]-(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE LOWER(v.name) CONTAINS 'カゼ' RETURN DISTINCT v.name AS vehicle_name, u.name AS installed_component, u.name AS constituent_component, m.name AS material_name, 0 AS componentOf_depth UNION ALL MATCH (m:`Material`)<-[:`usesMaterial`]-(c:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE LOWER(v.name) CONTAINS 'カゼ' RETURN DISTINCT v.name AS vehicle_name, u.name AS installed_component, c.name AS constituent_component, m.name AS material_name, 1 AS componentOf_depth UNION ALL MATCH (m:`Material`)<-[:`usesMaterial`]-(c:`Component`)-[:`componentOf`]->(p:`Component`)-[:`componentOf`]->(u:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE LOWER(v.name) CONTAINS 'カゼ' RETURN DISTINCT v.name AS vehicle_name, u.name AS installed_component, c.name AS constituent_component, m.name AS material_name, 2 AS componentOf_depth",
+    "MATCH (l:`Lot`)-[:`lotOfMaterial`]->(m:`Material`)<-[:`usesMaterial`]-(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE l.name CONTAINS 'L-2409-T' RETURN DISTINCT l.name AS source_name, c.name AS component_name, u1.name AS unit_1, NULL AS unit_2, v.name AS vehicle_name UNION ALL MATCH (l:`Lot`)-[:`lotOfMaterial`]->(m:`Material`)<-[:`usesMaterial`]-(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`componentOf`]->(u2:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE l.name CONTAINS 'L-2409-T' RETURN DISTINCT l.name AS source_name, c.name AS component_name, u1.name AS unit_1, u2.name AS unit_2, v.name AS vehicle_name UNION ALL MATCH (m:`Material`)<-[:`usesMaterial`]-(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE m.name CONTAINS 'HR-PBT9' RETURN DISTINCT m.name AS source_name, c.name AS component_name, u1.name AS unit_1, NULL AS unit_2, v.name AS vehicle_name UNION ALL MATCH (m:`Material`)<-[:`usesMaterial`]-(c:`Component`)-[:`componentOf`]->(u1:`Component`)-[:`componentOf`]->(u2:`Component`)-[:`installedIn`]->(v:`Vehicle`) WHERE m.name CONTAINS 'HR-PBT9' RETURN DISTINCT m.name AS source_name, c.name AS component_name, u1.name AS unit_1, u2.name AS unit_2, v.name AS vehicle_name"
+   ]
+  },
+  {
+   "id": "Q8",
+   "mode": "search",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9965561115770479,
+   "answer_items": [
+    "北陸化成株式会社 富山工場"
+   ],
+   "answer": "INC-2609の金属粉混入は、2026年9月14日に北陸化成株式会社 富山工場（富山県射水市）の第2コンパウンドラインで確認されました。対象ロットの製造期間は9月10日〜13日で、混入が発生した正確な日時は証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d07_yamato_production_plan.md",
+    "d11_niigata_iso_audit.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 475,
+   "gql": null
+  },
+  {
+   "id": "Q8",
+   "mode": "search",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9930213891483789,
+   "answer_items": [
+    "北陸化成株式会社 富山工場"
+   ],
+   "answer": "INC-2609は、2026年9月14日に北陸化成株式会社 富山工場（富山県射水市）の第2コンパウンドラインで確認されました。対象ロットの製造期間は9月10日〜13日で、実際に金属粉が混入した日は証拠からは判断できない。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d07_yamato_production_plan.md",
+    "d11_niigata_iso_audit.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 300,
+   "gql": null
+  },
+  {
+   "id": "Q8",
+   "mode": "search",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.995501299423348,
+   "answer_items": [
+    "2026年9月14日（確認日）",
+    "北陸化成株式会社 富山工場"
+   ],
+   "answer": "INC-2609は、2026年9月14日に北陸化成株式会社 富山工場（富山県射水市）の第2コンパウンドラインで確認されました。金属粉が混入した正確な日時は証拠からは判断できません。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d07_yamato_production_plan.md",
+    "d11_niigata_iso_audit.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 265,
+   "gql": null
+  },
+  {
+   "id": "Q8",
+   "mode": "graph",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9508791084670294,
+   "answer_items": [
+    "北陸化成株式会社 富山工場"
+   ],
+   "answer": "INC-2609は、2026年9月14日に北陸化成株式会社 富山工場（富山県射水市）の第2コンパウンドラインで確認されました。これは金属粉の混入が確認された日で、混入が起きた正確な日時は証拠からは判断できません。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d07_yamato_production_plan.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 5277,
+   "gql": []
+  },
+  {
+   "id": "Q8",
+   "mode": "graph",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9856668729715333,
+   "answer_items": [
+    "北陸化成株式会社 富山工場"
+   ],
+   "answer": "INC-2609は、2026年9月14日に北陸化成株式会社の富山工場（富山県射水市）第2コンパウンドラインで確認されました。混入した正確な日時は証拠からは判断できません。対象ロットの製造期間は9月10日〜13日です。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d07_yamato_production_plan.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 3958,
+   "gql": []
+  },
+  {
+   "id": "Q8",
+   "mode": "graph",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.960518257611584,
+   "answer_items": [
+    "北陸化成株式会社 富山工場"
+   ],
+   "answer": "INC-2609は、2026年9月14日に北陸化成株式会社の富山工場（富山県射水市）第2コンパウンドラインで、金属粉の混入が確認された事故です。混入が始まった正確な日時は証拠からは判断できません。",
+   "evidence_docs": [
+    "d01_hokuriku_incident_report.md",
+    "d07_yamato_production_plan.md",
+    "d11_niigata_iso_audit.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 4562,
+   "gql": []
+  },
+  {
+   "id": "Q9",
+   "mode": "search",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9998411901413347,
+   "answer_items": [
+    "道路運送車両法"
+   ],
+   "answer": "自動車のリコール届出の根拠となる法律は、道路運送車両法（第63条の3）です。",
+   "evidence_docs": [
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 324,
+   "gql": null
+  },
+  {
+   "id": "Q9",
+   "mode": "search",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9998411901413347,
+   "answer_items": [
+    "道路運送車両法"
+   ],
+   "answer": "自動車のリコール届出の根拠となる法律は、道路運送車両法（第63条の3）です。",
+   "evidence_docs": [
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 367,
+   "gql": null
+  },
+  {
+   "id": "Q9",
+   "mode": "search",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9998411901413347,
+   "answer_items": [
+    "道路運送車両法"
+   ],
+   "answer": "自動車のリコール届出の根拠となる法律は、道路運送車両法（第63条の3）です。",
+   "evidence_docs": [
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md"
+   ],
+   "retrieve_ms": 303,
+   "gql": null
+  },
+  {
+   "id": "Q9",
+   "mode": "graph",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9997294281389666,
+   "answer_items": [
+    "道路運送車両法"
+   ],
+   "answer": "自動車のリコール届出の根拠となる法律は、道路運送車両法（第63条の3）です。",
+   "evidence_docs": [
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md"
+   ],
+   "retrieve_ms": 3916,
+   "gql": []
+  },
+  {
+   "id": "Q9",
+   "mode": "graph",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9997294281389666,
+   "answer_items": [
+    "道路運送車両法"
+   ],
+   "answer": "自動車のリコール届出の根拠となる法律は、道路運送車両法（第63条の3）です。",
+   "evidence_docs": [
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md"
+   ],
+   "retrieve_ms": 3760,
+   "gql": []
+  },
+  {
+   "id": "Q9",
+   "mode": "graph",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9997294281389666,
+   "answer_items": [
+    "道路運送車両法"
+   ],
+   "answer": "自動車のリコール届出の根拠となる法律は、道路運送車両法（第63条の3）です。",
+   "evidence_docs": [
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md"
+   ],
+   "retrieve_ms": 4005,
+   "gql": []
+  },
+  {
+   "id": "Q10",
+   "mode": "search",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.67,
+   "grounded": 0.5045176110095448,
+   "answer_items": [
+    "東邦精密工業（TSK）"
+   ],
+   "answer": "共通の調達先は東邦精密工業（TSK）です。両社ともHX-220コネクタを調達しています。南海ポンプ製作所の調達元は浜松工場ですが、瀬戸内電装のHX-220も同工場から調達しているかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 417,
+   "gql": null
+  },
+  {
+   "id": "Q10",
+   "mode": "search",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.67,
+   "grounded": 0.544939511078969,
+   "answer_items": [
+    "東邦精密工業（TSK）"
+   ],
+   "answer": "共通の調達先は東邦精密工業（TSK）です。両社はHX-220コネクタを同社から調達しています。南海ポンプ製作所の調達元は浜松工場ですが、瀬戸内電装のHX-220も浜松工場から調達しているかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 159,
+   "gql": null
+  },
+  {
+   "id": "Q10",
+   "mode": "search",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 0.67,
+   "grounded": 0.29511519408365866,
+   "answer_items": [
+    "東邦精密工業（TSK）"
+   ],
+   "answer": "共通の調達先は東邦精密工業（TSK）です。瀬戸内電装はECU-K5に、南海ポンプ製作所はEWP-40の制御基板PCB-P2に、同社製のHX-220コネクタを使用しています。南海ポンプ製作所の調達元は浜松工場ですが、瀬戸内電装も同じ工場からHX-220を調達しているかは証拠からは判断できない。",
+   "evidence_docs": [
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 283,
+   "gql": null
+  },
+  {
+   "id": "Q10",
+   "mode": "graph",
+   "trial": 0,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.3623474871771781,
+   "answer_items": [
+    "東邦精密工業株式会社"
+   ],
+   "answer": "共通の部品調達先は、東邦精密工業株式会社（TSK）です。グラフ検索結果では、瀬戸内電装と南海ポンプ製作所の両社が、同社からコネクタ HX-220 と HX-210 を調達しています。",
+   "evidence_docs": [
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 33182,
+   "gql": [
+    "MATCH (component:`Component`)<-[:`manufactures`]-(supplier:`Organization`)-[s1:`suppliesTo`]->(company1:`Organization`), (supplier)-[s2:`suppliesTo`]->(company2:`Organization`) WHERE LOWER(company1.name) CONTAINS '瀬戸内電装' AND LOWER(company2.name) CONTAINS '南海ポンプ製作所' AND (LOWER(supplier.name) CONTAINS 'tsk' OR LOWER(supplier.name) CONTAINS '東邦精密') RETURN DISTINCT supplier.name AS supplier_name, component.name AS component_name, type(s1) AS supply_relationship_1, company1.name AS supplied_company_1, type(s2) AS supply_relationship_2, company2.name AS supplied_company_2",
+    "MATCH (supplier:`Organization`)-[:`suppliesTo`]->(buyer:`Organization`), (supplier)-[:`manufactures`]->(component:`Component`) WHERE LOWER(buyer.name) CONTAINS '瀬戸内電装' RETURN DISTINCT buyer.name AS buyer_name, supplier.name AS supplier_name, component.name AS component_name UNION ALL MATCH (supplier:`Organization`)-[:`suppliesTo`]->(buyer:`Organization`), (supplier)-[:`manufactures`]->(component:`Component`) WHERE LOWER(buyer.name) CONTAINS '南海ポンプ' RETURN DISTINCT buyer.name AS buyer_name, supplier.name AS supplier_name, component.name AS component_name"
+   ]
+  },
+  {
+   "id": "Q10",
+   "mode": "graph",
+   "trial": 1,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.9253915587517644,
+   "answer_items": [
+    "東邦精密工業株式会社 浜松工場"
+   ],
+   "answer": "共通の部品調達先は、東邦精密工業株式会社（TSK）の浜松工場です。瀬戸内電装のECU-K5と南海ポンプ製作所のEWP-40（ポンプ制御基板PCB-P2）は、いずれも同工場製のHX-220コネクタを使用しています。",
+   "evidence_docs": [
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d06_yamato_vehicle_parts.md",
+    "d07_yamato_production_plan.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d12_supply_chain_meeting_minutes.md",
+    "d13_recall_regulation_training.md",
+    "d14_hokuriku_company_profile.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 21873,
+   "gql": [
+    "MATCH (component:`Component`)<-[:`manufactures`]-(supplier:`Organization`)-[:`suppliesTo`]->(setouchi:`Organization`), (supplier)-[:`suppliesTo`]->(nankai:`Organization`) WHERE LOWER(setouchi.name) CONTAINS '瀬戸内電装' AND LOWER(nankai.name) CONTAINS '南海ポンプ製作所' AND (LOWER(supplier.name) CONTAINS 'tsk' OR LOWER(supplier.name) CONTAINS '東邦精密') RETURN DISTINCT supplier.name AS supplier_name, component.name AS component_name, setouchi.name AS setouchi_name, nankai.name AS nankai_name"
+   ]
+  },
+  {
+   "id": "Q10",
+   "mode": "graph",
+   "trial": 2,
+   "error": null,
+   "correct": true,
+   "recall": 1.0,
+   "missing": [],
+   "forbidden_hit": [],
+   "evidence_coverage": 1.0,
+   "grounded": 0.05174179885675288,
+   "answer_items": [
+    "東邦精密工業株式会社"
+   ],
+   "answer": "共通の部品調達先は、東邦精密工業株式会社（TSK）です。両社は同社からコネクタ HX-210 と HX-220 を調達しています。",
+   "evidence_docs": [
+    "d02_tsk_connector_spec.md",
+    "d03_tsk_hamamatsu_lot_record.md",
+    "d04_setouchi_ecu_bom.md",
+    "d05_nankai_pump_spec.md",
+    "d08_mail_setouchi_to_yamato.md",
+    "d09_shinshu_sensor_spec.md",
+    "d15_nankai_traceability_record.md"
+   ],
+   "retrieve_ms": 33971,
+   "gql": [
+    "MATCH (customer:`Organization`)<-[:`suppliesTo`]-(supplier:`Organization`)-[:`manufactures`]->(component:`Component`) WHERE (LOWER(customer.name) CONTAINS '瀬戸内電装' OR LOWER(customer.name) CONTAINS '南海ポンプ製作所') AND (LOWER(supplier.name) CONTAINS 'tsk' OR LOWER(supplier.name) CONTAINS '東邦精密') RETURN DISTINCT supplier.name AS supplier_name, customer.name AS customer_name, component.name AS supplied_component_name ORDER BY customer_name, supplier_name, supplied_component_name"
+   ]
+  }
+ ]
+}

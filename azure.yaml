@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+name: foundryiq-knowledge-graph-demo
+metadata:
+  template: foundryiq-knowledge-graph-demo@1.0.0
+infra:
+  provider: bicep
+  path: infra
+services:
+  web:
+    project: src
+    language: python
+    host: containerapp
+    docker:
+      path: Dockerfile
+      context: ..
+      remoteBuild: true
+hooks:
+  preprovision:
+    windows:
+      shell: pwsh
+      run: python scripts/prepare_environment.py
+      continueOnError: false
+    posix:
+      shell: sh
+      run: python3 scripts/prepare_environment.py
+      continueOnError: false
+  postprovision:
+    windows:
+      shell: pwsh
+      run: python -m pip install -q -r scripts/requirements.txt; if ($LASTEXITCODE -ne 0) { exit 1 }; python scripts/setup_knowledge.py
+      interactive: true
+      continueOnError: false
+    posix:
+      shell: sh
+      run: python3 -m pip install -q -r scripts/requirements.txt && python3 scripts/setup_knowledge.py
+      interactive: true
+      continueOnError: false

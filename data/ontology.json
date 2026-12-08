@@ -1,0 +1,36 @@
+{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "sc": "https://schema.search.azure.com/entities#"
+  },
+  "@graph": [
+    {"@id": "sc:Organization", "@type": "owl:Class", "rdfs:comment": "企業・組織。略称や英字略称（例: TSK）は正式名称（例: 東邦精密工業）と同一の企業として扱う。例: 北陸化成、東邦精密工業、瀬戸内電装、南海ポンプ製作所、信州センサー技研、大和モビリティ"},
+    {"@id": "sc:Facility", "@type": "owl:Class", "rdfs:comment": "工場・生産拠点。会社名を含めて一意にする。例: 北陸化成 富山工場、TSK 浜松工場、大和モビリティ 九州工場"},
+    {"@id": "sc:Vehicle", "@type": "owl:Class", "rdfs:comment": "完成車の車種。例: ソラリス、ミズホ、カゼ"},
+    {"@id": "sc:Component", "@type": "owl:Class", "rdfs:comment": "部品・ユニット（型番で識別）。例: HX-220 コネクタ、ECU-K5、PCB-P2、EWP-40、PS-7"},
+    {"@id": "sc:Material", "@type": "owl:Class", "rdfs:comment": "材料・樹脂（品名で識別）。例: HR-PBT9、HR-PBT7、HR-BIO3"},
+    {"@id": "sc:Lot", "@type": "owl:Class", "rdfs:comment": "製造ロット・出荷ロット・シリアル範囲。例: L-2409-T、C-0915〜C-0918、E-1001〜E-1040、W40-26100〜W40-26350"},
+    {"@id": "sc:Incident", "@type": "owl:Class", "rdfs:comment": "品質事故・不具合事象（管理番号で識別）。例: INC-2609"},
+    {"@id": "sc:Person", "@type": "owl:Class", "rdfs:comment": "人物（氏名）。例: 佐藤 美咲、山本 翔太、高橋 健一"},
+
+    {"@id": "sc:operates", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Organization"}, "rdfs:range": {"@id": "sc:Facility"}, "rdfs:comment": "企業が工場を運営する"},
+    {"@id": "sc:manufactures", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Organization"}, "rdfs:range": {"@id": "sc:Component"}, "rdfs:comment": "企業が部品・ユニットを製造する"},
+    {"@id": "sc:producesMaterial", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Organization"}, "rdfs:range": {"@id": "sc:Material"}, "rdfs:comment": "企業が材料・樹脂を製造する"},
+    {"@id": "sc:producesVehicle", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Organization"}, "rdfs:range": {"@id": "sc:Vehicle"}, "rdfs:comment": "完成車メーカーが車種を生産・販売する"},
+    {"@id": "sc:suppliesTo", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Organization"}, "rdfs:range": {"@id": "sc:Organization"}, "rdfs:comment": "企業が別の企業へ部品や材料を納入・供給する（主語が供給元、目的語が納入先）"},
+    {"@id": "sc:usesMaterial", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Component"}, "rdfs:range": {"@id": "sc:Material"}, "rdfs:comment": "部品がその材料（ハウジング材など）を使用する"},
+    {"@id": "sc:componentOf", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Component"}, "rdfs:range": {"@id": "sc:Component"}, "rdfs:comment": "部品が上位の部品・ユニットに組み込まれる（主語が下位部品、目的語が上位ユニット）。例: HX-220 は ECU-K5 に組み込まれる"},
+    {"@id": "sc:installedIn", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Component"}, "rdfs:range": {"@id": "sc:Vehicle"}, "rdfs:comment": "部品・ユニットが車種に搭載される"},
+    {"@id": "sc:producedAt", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Component"}, "rdfs:range": {"@id": "sc:Facility"}, "rdfs:comment": "部品がその工場で生産される"},
+    {"@id": "sc:materialProducedAt", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Material"}, "rdfs:range": {"@id": "sc:Facility"}, "rdfs:comment": "材料がその工場で生産される"},
+    {"@id": "sc:assembledAt", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Vehicle"}, "rdfs:range": {"@id": "sc:Facility"}, "rdfs:comment": "車種がその工場で組み立てられる"},
+    {"@id": "sc:lotOfMaterial", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Lot"}, "rdfs:range": {"@id": "sc:Material"}, "rdfs:comment": "ロットがその材料の製造ロットである"},
+    {"@id": "sc:lotOfComponent", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Lot"}, "rdfs:range": {"@id": "sc:Component"}, "rdfs:comment": "ロットがその部品・ユニットの製造ロット・出荷ロット・シリアル範囲である"},
+    {"@id": "sc:madeFromLot", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Lot"}, "rdfs:range": {"@id": "sc:Lot"}, "rdfs:comment": "下流のロットが上流のロットを使って作られた（主語が下流、目的語が上流）。例: C-0915〜C-0920 は L-2409-T から作られた"},
+    {"@id": "sc:affectsLot", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Incident"}, "rdfs:range": {"@id": "sc:Lot"}, "rdfs:comment": "品質事故が対象ロットに影響した"},
+    {"@id": "sc:occurredAt", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Incident"}, "rdfs:range": {"@id": "sc:Facility"}, "rdfs:comment": "品質事故が発生した工場"},
+    {"@id": "sc:worksFor", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Person"}, "rdfs:range": {"@id": "sc:Organization"}, "rdfs:comment": "人物の所属企業"},
+    {"@id": "sc:responsibleFor", "@type": "owl:ObjectProperty", "rdfs:domain": {"@id": "sc:Person"}, "rdfs:range": {"@id": "sc:Facility"}, "rdfs:comment": "人物が責任者・工場長を務める工場"}
+  ]
+}
