@@ -38,7 +38,7 @@ header{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:
 .logo .i{width:24px;height:24px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .t1{font-weight:900;font-size:18px}.t2{font-size:12px;color:var(--muted)}
-nav{display:flex;gap:4px;margin-left:auto}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-left:auto}
 .tab{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid transparent;color:var(--muted);padding:8px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
 .tab.active{color:var(--txt);border-color:var(--line);background:rgba(var(--gc),.08)}
 .info{width:100%;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -48,6 +48,7 @@ nav{display:flex;gap:4px;margin-left:auto}
 main{position:relative;z-index:1;padding:18px 22px 40px}
 .view{display:none}.view.active{display:block;animation:fade .6s}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
+#ingestFrame{display:block;width:100%;height:calc(100vh - 210px);min-height:720px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 
 /* ---------- missions ---------- */
 .missions{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}

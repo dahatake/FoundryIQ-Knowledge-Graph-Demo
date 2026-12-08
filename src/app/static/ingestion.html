@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>データ取り込みプロセス — Foundry IQ ナレッジグラフ</title>
+<script>
+(function () {
+  function apply() {
+    var p = 'system';
+    try { p = localStorage.getItem('kg-theme') || 'system'; } catch (e) { }
+    document.documentElement.dataset.theme = p === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : p;
+  }
+  apply();
+  addEventListener('storage', function (e) { if (e.key === 'kg-theme') apply(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', apply);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root{
+  --bg:#05070d; --panel:rgba(14,20,36,.78); --panel2:rgba(20,28,50,.9); --line:rgba(120,160,255,.18); --line2:rgba(120,160,255,.32);
+  --txt:#e8eefc; --txt2:#c9d4ee; --muted:#8a97b8; --acc:#36e2ff; --acc2:#b48cff; --ok:#3dffa8; --warn:#ffd166; --ng:#ff3d6e;
+  --field:#0b1222; --code:#9fe9ff; --key:#ffb86b; --mono:'JetBrains Mono',monospace; color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#f3f5fa; --panel:rgba(255,255,255,.92); --panel2:#fff; --line:rgba(50,70,130,.16); --line2:rgba(50,70,130,.32);
+  --txt:#141a2e; --txt2:#2a3450; --muted:#525d7d; --acc:#00677f; --acc2:#53379f; --ok:#0a7447; --warn:#855b00; --ng:#c0143c;
+  --field:#f6f8fc; --code:#005a72; --key:#9a4a00; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:'Noto Sans JP',system-ui,sans-serif;font-size:14px;line-height:1.6}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 22px 40px}
+h1{font-size:22px;margin:0;font-weight:900;letter-spacing:.02em}
+h2{font-size:17px;margin:0 0 4px;font-weight:700}
+h3{font-size:13px;margin:14px 0 6px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.head p{margin:4px 0 0;color:var(--muted);max-width:900px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:2px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12px;color:var(--muted)}
+.chip b{color:var(--txt);font-weight:600}
+
+/* パイプライン レール */
+.rail{position:relative;display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:10px 0 12px}
+.rail::before{content:"";position:absolute;left:2%;right:2%;top:19px;height:2px;background:var(--line2)}
+.rail .prog{position:absolute;left:2%;top:19px;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .6s ease}
+.st{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;cursor:pointer;padding:0 2px;text-align:center}
+.st .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:600;background:var(--panel2);border:2px solid var(--line2);transition:.3s}
+.st .lb{font-size:11.5px;color:var(--muted);line-height:1.3}
+.st.done .dot{border-color:var(--acc);color:var(--acc)}
+.st.cur .dot{background:var(--acc);border-color:var(--acc);color:var(--bg);box-shadow:0 0 0 6px rgba(54,226,255,.18)}
+.st.cur .lb{color:var(--txt);font-weight:700}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.player{display:flex;gap:6px;align-items:center}
+.player button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;display:grid;place-items:center}
+.player button:hover{border-color:var(--acc)}
+.player svg{width:16px;height:16px}
+select{background:var(--field);border:1px solid var(--line2);border-radius:8px;padding:5px 8px}
+label{color:var(--muted);font-size:12.5px;display:inline-flex;gap:6px;align-items:center}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px}
+@media (max-width:1100px){.main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stage-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.stage-head .no{font-family:var(--mono);color:var(--acc);font-size:12px}
+#stage{position:relative;min-height:500px;overflow:hidden}
+.side .feat{display:flex;flex-wrap:wrap;gap:6px}
+.feat span{padding:3px 9px;border-radius:8px;background:rgba(54,226,255,.1);border:1px solid rgba(54,226,255,.35);font-size:12px}
+:root[data-theme=light] .feat span{background:rgba(0,103,127,.08)}
+.side p{margin:4px 0;color:var(--txt2)}
+pre.json{margin:0;max-height:330px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all;color:var(--txt2)}
+pre.json .k{color:var(--key)} pre.json .s{color:var(--code)} pre.json .n{color:var(--acc2)}
+.src{font:11.5px var(--mono);color:var(--muted);word-break:break-all}
+
+/* 共通アニメーション */
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(54,226,255,0)}50%{box-shadow:0 0 0 6px rgba(54,226,255,.25)}}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.in{animation:pop .45s ease both}
+.glow{animation:glow 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+.box{border:1px solid var(--line2);border-radius:12px;background:var(--panel2);padding:10px 12px}
+.row{display:flex;gap:14px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:8px}
+.arrow{align-self:center;color:var(--acc);font-size:22px;font-family:var(--mono)}
+.tag{display:inline-block;font:11px var(--mono);padding:1px 6px;border-radius:6px;border:1px solid var(--line2);color:var(--muted)}
+.big{font:600 26px var(--mono);color:var(--acc)}
+.note{font-size:12px;color:var(--muted)}
+.schem{font-size:11px;color:var(--warn);border:1px dashed var(--warn);border-radius:6px;padding:0 6px}
+
+/* S0 */
+.docgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.doc{border:1px solid var(--line2);border-radius:10px;padding:8px;background:var(--panel2);font-size:12px;cursor:pointer;text-align:left}
+.doc .n{font:600 11px var(--mono);color:var(--acc)}
+.doc .c{font:11px var(--mono);color:var(--muted)}
+.doc.sel{border-color:var(--acc);box-shadow:0 0 0 2px rgba(54,226,255,.35)}
+.doc.zero .c{color:var(--warn)}
+.textbox{font:12px/1.65 var(--mono);white-space:pre-wrap;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:260px;overflow:auto}
+
+/* S1 */
+.flyzone{position:relative;height:300px}
+.token{position:absolute;width:118px;padding:4px 6px;border-radius:7px;border:1px solid var(--acc);background:var(--panel2);font:10.5px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .9s cubic-bezier(.5,.1,.2,1),opacity .4s}
+.cyl{position:absolute;right:20px;top:40px;width:230px;height:220px;border:2px solid var(--acc);border-radius:50%/18%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(54,226,255,.06)}
+
+/* S2 */
+.res{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.res .box{text-align:center;font-size:12px}
+.res .box b{display:block;font:600 11.5px var(--mono);word-break:break-all;margin-top:4px}
+svg .flow{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4;animation:dash 1s linear infinite}
+
+/* S4 */
+.ruler{position:relative;height:56px;margin:14px 0 6px;border-bottom:1px solid var(--line2)}
+.ruler .fill{position:absolute;left:0;top:8px;height:26px;border-radius:6px;background:linear-gradient(90deg,rgba(54,226,255,.55),rgba(180,140,255,.55));transition:width 1.2s ease}
+.ruler .ov{position:absolute;top:4px;height:34px;border:1px dashed var(--warn);border-radius:6px}
+.ruler .lim{position:absolute;top:0;height:44px;border-left:2px solid var(--ng)}
+.ruler .lim span{position:absolute;left:4px;top:-2px;font:11px var(--mono);color:var(--ng);white-space:nowrap}
+.bars{display:flex;align-items:flex-end;gap:5px;height:130px;position:relative;margin-top:10px}
+.bars div{flex:1;background:rgba(54,226,255,.45);border-radius:4px 4px 0 0;position:relative;transition:height .8s ease}
+.bars div.sel{background:var(--acc)}
+.bars .lim2{position:absolute;left:0;right:0;border-top:2px dashed var(--ng)}
+
+/* S5 */
+.vec{display:flex;align-items:center;gap:1px;height:110px}
+.vec i{display:block;flex:1;background:var(--acc2);transition:height .5s ease,transform .5s;border-radius:1px}
+.vec.q i{background:var(--acc)}
+
+/* S6 */
+.hl{border-radius:4px;padding:0 1px;transition:background .3s,box-shadow .3s}
+.trip{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font-size:12.5px}
+.ent{display:inline-flex;align-items:center;gap:5px;min-width:0}
+.ent i{width:9px;height:9px;border-radius:50%;flex:none}
+.ent span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ent small{font:10px var(--mono);color:var(--muted)}
+.pred{font:600 11.5px var(--mono);color:var(--acc);white-space:nowrap}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .ng{color:var(--ng)}
+.trips{display:flex;flex-direction:column;gap:5px;max-height:330px;overflow:auto;padding-right:4px}
+
+/* S7 */
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{font:600 11px var(--mono);color:var(--muted)}
+td.m{font-family:var(--mono);word-break:break-all}
+
+/* S8 */
+#g{width:100%;height:440px;display:block}
+#g .link{stroke:var(--line2)}
+#g .link.cur{stroke:var(--acc)}
+#g .alias{stroke:var(--warn);stroke-dasharray:3 3;stroke-width:1.5}
+#g text{font-size:10px;fill:var(--txt2);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+#g circle{stroke:var(--bg);stroke-width:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.counters{display:flex;gap:18px;flex-wrap:wrap}
+
+/* S9 */
+.wbar{height:14px;border-radius:7px;background:var(--warn);transition:width 1s}
+
+/* 検証 */
+.verify{margin-top:14px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px}
+.ck{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:10px;padding:8px 10px;background:var(--panel2)}
+.ck.pass{border-left-color:var(--ok)} .ck.warn{border-left-color:var(--warn)} .ck.fail{border-left-color:var(--ng)}
+.ck .t{font-weight:700;font-size:13px}
+.ck .d{font-size:12px;color:var(--txt2)}
+.ck details{font-size:11.5px;color:var(--muted)}
+.ck .st2{font:600 11px var(--mono);float:right}
+.repro{font:11.5px/1.7 var(--mono);color:var(--txt2);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px;overflow:auto;white-space:pre}
+.err{color:var(--ng)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h2.5v14H6zM19 5.7v12.6a.5.5 0 0 1-.8.4L10 12.4a.5.5 0 0 1 0-.8l8.2-6.3a.5.5 0 0 1 .8.4z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 5H18v14h-2.5zM5 5.7v12.6a.5.5 0 0 0 .8.4L14 12.4a.5.5 0 0 0 0-.8L5.8 5.3a.5.5 0 0 0-.8.4z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></g></symbol>
+</svg>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>データ取り込みプロセス</h1>
+      <p>原本の Markdown 15 文書が、Azure AI Search の Foundry IQ ナレッジソースによってどう加工され、どの機能を通ってチャンク索引とグラフ索引（エンティティグラフ）に保存されたかを、デプロイ済みサービスから取得した実際の定義と実データで再生します。</p>
+    </div>
+    <div class="meta" id="meta"></div>
+  </div>
+
+  <div class="rail" id="rail" role="tablist" aria-label="取り込みステップ"><div class="prog" id="prog"></div></div>
+
+  <div class="controls">
+    <div class="player">
+      <button id="prev" aria-label="前のステップ (←)"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button id="play" aria-label="自動再生 / 一時停止 (Space)"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button id="next" aria-label="次のステップ (→)"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button id="replay" aria-label="このステップを再生し直す (R)"><svg aria-hidden="true"><use href="#i-replay"/></svg></button>
+    </div>
+    <label>速度 <select id="speed" aria-label="再生速度"><option value="0.5">ゆっくり</option><option value="1" selected>標準</option><option value="2">速く</option></select></label>
+    <label>追跡する文書 <select id="docSel" aria-label="追跡する文書"></select></label>
+    <span class="note">← → で移動、Space で再生</span>
+  </div>
+
+  <div class="main">
+    <section class="card" aria-labelledby="stTitle">
+      <div class="stage-head"><div><span class="no" id="stNo"></span><h2 id="stTitle"></h2></div><span class="note" id="stIO"></span></div>
+      <div id="stage" aria-live="polite"><p class="muted">読み込み中…</p></div>
+    </section>
+    <aside class="card side" id="side" aria-label="このステップの機能と設定"></aside>
+  </div>
+
+  <section class="card verify" aria-labelledby="vTitle">
+    <h2 id="vTitle">検証 — この図が実データと一致していることの根拠</h2>
+    <p class="muted" id="vNote"></p>
+    <div class="checks" id="checks"></div>
+    <h3>ライブのグラフ索引との差分</h3>
+    <div id="drift" class="muted">確認中…</div>
+    <h3>再現手順（同じ値を取得する REST 呼び出し）</h3>
+    <div class="repro" id="repro"></div>
+  </section>
+</div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TYPE_COLOR = { Incident: '#ff3d6e', Lot: '#ffd166', Material: '#ff9f43', Component: '#36e2ff', Vehicle: '#3dffa8', Organization: '#b48cff', Facility: '#6c8cff', Person: '#ff7ad9' };
+const TYPE_JA = { Incident: '事故', Lot: 'ロット', Material: '材料', Component: '部品', Vehicle: '車種', Organization: '組織', Facility: '工場', Person: '人物' };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const num = n => Number(n).toLocaleString('ja-JP');
+
+let D, CORPUS = {}, byDoc = {}, factDocs = {}, PROPS = {}, ALIASES = [];
+let cur = 0, gen = 0, speed = 1, playing = false, sim = null, doc = 'd03_tsk_hamamatsu_lot_record.md';
+
+class Cancel extends Error { }
+const waiter = g => async ms => { if (!RM && ms) await new Promise(r => setTimeout(r, ms / speed)); if (g !== gen) throw new Cancel(); };
+
+function json(o, max = 6000) {
+  let s = JSON.stringify(o, null, 2) ?? '';
+  if (s.length > max) s = s.slice(0, max) + '\n…';
+  const re = /("(?:\\.|[^"\\])*")(\s*:)?|(-?\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b)|\b(true|false|null)\b/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(s))) {
+    out += esc(s.slice(last, m.index));
+    out += m[1] ? (m[2] ? `<span class="k">${esc(m[1])}</span>${m[2]}` : `<span class="s">${esc(m[1])}</span>`) : `<span class="n">${esc(m[0])}</span>`;
+    last = re.lastIndex;
+  }
+  return out + esc(s.slice(last));
+}
+const ent = (name, type) => `<span class="ent" title="${esc(name)}（${esc(type)}）"><i style="background:${TYPE_COLOR[type] || '#999'}"></i><span>${esc(name)}</span><small>${esc(TYPE_JA[type] || type)}</small></span>`;
+const el = (html, cls = 'in') => { const t = document.createElement('div'); t.innerHTML = html.trim(); const n = t.firstElementChild; if (cls) n.classList.add(cls); return n; };
+const chunkOf = d => D.chunks.find(c => c.doc === d);
+const sk = name => D.skillset.skills.find(s => s.name === name) || {};
+const R = () => D.knowledgeSource.azureBlobParameters.createdResources;
+const short = s => s.length > 34 ? s.slice(0, 33) + '…' : s;
+
+/* ---------- ステップ定義 ---------- */
+const STAGES = [
+  {
+    key: 'source', label: '原本', title: '原本: Markdown 15 文書', io: 'data/corpus/*.md',
+    feat: ['ローカル ファイル（UTF-8 Markdown）'],
+    what: () => `架空のサプライチェーン文書 ${D.chunks.length} 件。品質事故報告、部品仕様、ロット記録、BOM、メール、議事録などで、1 つの事実が複数の文書に分散している。ここではまだ何も加工していない。`,
+    conf: () => ({ path: 'data/corpus/', files: D.chunks.length, totalChars: D.chunks.reduce((a, c) => a + c.chars, 0), selected: { doc, chars: chunkOf(doc).chars } }),
+    src: 'data/corpus/*.md',
+    async run(S, w) {
+      const g = el(`<div class="docgrid"></div>`, null); S.append(g);
+      for (const c of D.chunks) {
+        const n = (byDoc[c.doc] || []).length;
+        const b = el(`<button class="doc ${c.doc === doc ? 'sel' : ''} ${n ? '' : 'zero'}" title="この文書を追跡する"><div class="n">${esc(c.doc.slice(0, 3))}</div>${esc(short(CORPUS[c.doc] || c.doc))}<div class="c">${num(c.chars)} 文字</div></button>`);
+        b.onclick = () => selectDoc(c.doc); g.append(b); await w(60);
+      }
+      await w(300);
+      S.append(el(`<div><h3>${esc(doc)} — 原本の先頭</h3><div class="textbox">${esc(chunkOf(doc).text.slice(0, 700))}${chunkOf(doc).text.length > 700 ? '\n…' : ''}</div></div>`));
+    }
+  },
+  {
+    key: 'blob', label: 'Blob 投入', title: 'Blob Storage へアップロード', io: 'ファイル → Blob コンテナー',
+    feat: ['Azure Blob Storage', 'Entra ID トークン（キーなし）', 'Network Security Perimeter'],
+    what: () => `scripts/setup_knowledge.py が各ファイルを <code>PUT</code>（x-ms-blob-type: BlockBlob, Content-Type: text/markdown; charset=utf-8）でコンテナー <b>${esc(D.datasource.container.name)}</b> に置く。ストレージはキー認証を使わず、ネットワーク境界（NSP）がローカルからの書き込みを拒否した場合のみ、明示的に許可されたときに Container Apps 経由で投入する。内容は変換しない。`,
+    conf: () => D.datasource, src: () => `GET /datasources('${D.datasource.name}')`,
+    async run(S, w) {
+      const z = el(`<div class="flyzone"></div>`, null); S.append(z);
+      z.append(el(`<div class="cyl"><div class="mono" style="font-size:12px">Blob コンテナー</div><div class="big">${esc(D.datasource.container.name)}</div><div class="note" id="cnt">0 / ${D.chunks.length}</div></div>`));
+      const toks = D.chunks.map((c, i) => {
+        const t = el(`<div class="token" style="left:10px;top:${8 + i * 19}px">${esc(c.doc)}</div>`, null);
+        if (c.doc === doc) t.style.borderColor = 'var(--warn)';
+        z.append(t); return t;
+      });
+      await w(400);
+      const dx = z.clientWidth - 20 - 230 / 2 - 59 - 10;
+      for (let i = 0; i < toks.length; i++) {
+        toks[i].style.transform = `translate(${dx}px, ${140 - (8 + i * 19)}px) scale(.6)`;
+        toks[i].style.opacity = '0';
+        await w(140);
+        $('#cnt').textContent = `${i + 1} / ${toks.length}`;
+      }
+      await w(500);
+      S.append(el(`<div class="box mono" style="font-size:12px">PUT https://&lt;storage&gt;.blob.core.windows.net/${esc(D.datasource.container.name)}/${esc(doc)}<br>x-ms-blob-type: BlockBlob<br>Content-Type: text/markdown; charset=utf-8<br>Authorization: Bearer &lt;Entra ID トークン&gt;</div>`));
+    }
+  },
+  {
+    key: 'ks', label: 'ナレッジソース', title: 'ナレッジソースを作成 → 取り込みパイプラインを自動生成', io: 'PUT knowledgesources',
+    feat: ['Foundry IQ ナレッジソース（azureBlob）', 'graphExtraction + オントロジー', 'contentExtractionMode: minimal'],
+    what: () => `ナレッジソース <b>${esc(D.knowledgeSource.name)}</b> を 1 回 PUT すると、Azure AI Search がデータソース・スキルセット・インデクサー・チャンク索引・グラフ索引の 5 つを自動で作る。抽出スキーマとして data/ontology.json（${D.knowledgeSource.azureBlobParameters.graphExtraction.ontology.chars} 文字）をインラインで渡している。`,
+    conf: () => D.knowledgeSource, src: () => `GET /knowledgesources('${D.knowledgeSource.name}')`,
+    async run(S, w) {
+      const p = D.knowledgeSource.azureBlobParameters;
+      S.append(el(`<div class="box mono" style="font-size:12px">PUT /knowledgesources('${esc(D.knowledgeSource.name)}')?api-version=${esc(D.apiVersion)}<br>
+        kind: azureBlob, container: ${esc(p.containerName)}<br>
+        ingestionParameters: { contentExtractionMode: ${esc(p.ingestionParameters.contentExtractionMode)}, embeddingModel: ${esc(p.ingestionParameters.embeddingModel.azureOpenAIParameters.modelName)}, chatCompletionModel: ${esc(p.ingestionParameters.chatCompletionModel.azureOpenAIParameters.modelName)} }<br>
+        graphExtraction: { graphName: ${esc(p.graphExtraction.graphName)}, ontology: ${esc(p.graphExtraction.ontology.name)} (sha256 ${esc(p.graphExtraction.ontology.sha256.slice(0, 12))}…) }</div>`));
+      await w(700);
+      S.append(el(`<h3>自動生成されたリソース（createdResources）</h3>`));
+      const r = R(), grid = el(`<div class="res"></div>`, null); S.append(grid);
+      const items = [['データソース', r.datasource, 'Blob を読む接続'], ['インデクサー', r.indexer, '取り込みの実行役'], ['スキルセット', r.skillset, '分割・埋め込み・トリプル抽出'], ['チャンク索引', r.index, '本文とベクトル'], ['グラフ索引', r.graphIndex, 'トリプル（エッジ）']];
+      for (const [k, v, d] of items) { grid.append(el(`<div class="box">${k}<b>${esc(v)}</b><span class="note">${d}</span></div>`)); await w(380); }
+      await w(300);
+      S.append(el(`<p class="note">ナレッジソースの状態: <b>${esc(D.status.synchronizationStatus)}</b>、同期間隔 ${esc(D.status.synchronizationInterval)}（インデクサーのスケジュール ${esc(D.indexer.schedule.interval)}）。</p>`));
+    }
+  },
+  {
+    key: 'crack', label: 'インデクサー', title: 'インデクサー: 文書の読み取り（ドキュメント クラッキング）', io: 'Blob → /document',
+    feat: ['インデクサー', 'parsingMode: default', 'フィールド マッピング', 'マネージド ID 接続'],
+    what: () => `インデクサーが Blob を 1 件ずつ読み、本文を <code>/document/content</code> に、メタデータ <code>metadata_storage_path</code> を <code>blob_url</code> に写す。文書キーは blob_url の base64url。minimal 抽出のため Markdown はそのまま本文になる（改行コード以外は原本と一致することを検証で確認）。`,
+    conf: () => D.indexer, src: () => `GET /indexers('${D.indexer.name}')`,
+    async run(S, w) {
+      const c = chunkOf(doc), m = D.indexer.fieldMappings[0] || {};
+      const row = el(`<div class="row"></div>`, null); S.append(row);
+      row.append(el(`<div class="box" style="flex:1"><div class="tag">Blob</div><div class="mono" style="font-size:12px;margin-top:6px">${esc(D.datasource.container.name)}/${esc(doc)}</div><div class="note">${num(c.chars)} 文字 · text/markdown</div></div>`));
+      await w(400); row.append(el(`<div class="arrow">→</div>`)); await w(300);
+      const tree = el(`<div class="box" style="flex:2"><div class="tag">エンリッチメント ツリー /document</div><div class="col" id="tree" style="margin-top:6px"></div></div>`); row.append(tree);
+      const lines = [
+        ['/document/content', `"${c.text.slice(0, 60).replace(/\r?\n/g, '⏎')}…"（${num(c.chars)} 文字）`],
+        [`/document/${m.targetFieldName}`, `← ${m.sourceFieldName}（fieldMapping）`],
+        ['/document/document_id', 'base64url(blob_url) + パディング数（親キー）'],
+      ];
+      for (const [k, v] of lines) { $('#tree').append(el(`<div class="mono" style="font-size:12px"><span style="color:var(--key)">${esc(k)}</span> <span class="muted">${esc(v)}</span></div>`)); await w(450); }
+      await w(300);
+      const cfg = D.indexer.parameters.configuration;
+      S.append(el(`<div class="box" style="margin-top:12px"><div class="note">実行パラメーター</div><div class="mono" style="font-size:12px">dataToExtract: ${esc(cfg.dataToExtract)} · parsingMode: ${esc(cfg.parsingMode)} · allowSkillsetToReadFileData: ${esc(cfg.allowSkillsetToReadFileData)} · maxFailedItems: ${esc(D.indexer.parameters.maxFailedItems)}</div></div>`));
+    }
+  },
+  {
+    key: 'split', label: '分割', title: 'SplitSkill: チャンクに分割', io: '/document/content → /document/pages/*',
+    feat: ['スキルセット', 'Text Split スキル（pages）'],
+    what: () => { const s = sk('SplitSkill'); return `本文を最大 ${num(s.maximumPageLength)} 文字、重なり ${num(s.pageOverlapLength)} 文字の窓で切る。全 ${D.chunks.length} 文書が ${num(Math.max(...D.chunks.map(c => c.chars)))} 文字以下なので、どの文書も 1 チャンク（pages/0）になり、文書とチャンクが 1 対 1 に対応する。`; },
+    conf: () => sk('SplitSkill'), src: () => `GET /skillsets('${D.skillset.name}')  → skills[0]`,
+    async run(S, w) {
+      const s = sk('SplitSkill'), c = chunkOf(doc), L = s.maximumPageLength, scale = 100 / (L * 1.15);
+      S.append(el(`<h3>${esc(doc)}: ${num(c.chars)} 文字 / 上限 ${num(L)} 文字</h3>`));
+      const r = el(`<div class="ruler"><div class="fill" style="width:0"></div><div class="lim" style="left:${L * scale}%"><span>maximumPageLength ${L}</span></div><div class="ov" style="left:${(L - s.pageOverlapLength) * scale}%;width:${s.pageOverlapLength * scale}%" title="pageOverlapLength"></div></div>`, null);
+      S.append(r); await w(100);
+      r.querySelector('.fill').style.width = `${c.chars * scale}%`;
+      await w(1300);
+      S.append(el(`<p>→ <b class="ok">1 ページ</b>（<span class="mono">/document/pages/0</span>）。黄色の破線は次のページと重なる ${s.pageOverlapLength} 文字の位置。</p>`));
+      await w(500);
+      S.append(el(`<h3>全文書の長さと分割上限</h3>`));
+      const max = L * 1.05, bars = el(`<div class="bars"><div class="lim2" style="bottom:${L / max * 100}%" title="上限 ${L}"></div></div>`, null); S.append(bars);
+      for (const x of D.chunks) {
+        const b = document.createElement('div'); b.title = `${x.doc}: ${x.chars} 文字`; if (x.doc === doc) b.className = 'sel';
+        b.style.height = '0'; bars.append(b);
+      }
+      await w(80);
+      [...bars.querySelectorAll('div:not(.lim2)')].forEach((b, i) => b.style.height = `${D.chunks[i].chars / max * 100}%`);
+      await w(900);
+      S.append(el(`<p class="note">最長 ${num(Math.max(...D.chunks.map(x => x.chars)))} 文字、最短 ${num(Math.min(...D.chunks.map(x => x.chars)))} 文字。赤の破線が上限 ${num(L)} 文字。</p>`));
+    }
+  },
+  {
+    key: 'embed', label: '埋め込み', title: 'AzureOpenAIEmbeddingSkill: ベクトル化', io: '/document/pages/* → text_vector',
+    feat: ['Azure OpenAI 埋め込み', 'HNSW（cosine）', 'int8 スカラー量子化 + 再スコア', 'ベクトライザー'],
+    what: () => { const s = sk('AzureOpenAIEmbeddingSkill'), a = D.indexes.chunk.vectorSearch.algorithms[0].hnswParameters, q = D.indexes.chunk.vectorSearch.compressions[0]; return `チャンクごとに ${esc(s.modelName)} で ${s.dimensions} 次元のベクトルを作る。チャンク索引は HNSW（${a.metric}, m=${a.m}, efConstruction=${a.efConstruction}, efSearch=${a.efSearch}）で、${esc(q.scalarQuantizationParameters.quantizedDataType)} に量子化し、検索時は原本ベクトルで再スコア（oversampling ${q.rescoringOptions.defaultOversampling}）。問い合わせ時も同じモデルのベクトライザーでベクトル化する。`; },
+    conf: () => ({ skill: sk('AzureOpenAIEmbeddingSkill'), vectorSearch: D.indexes.chunk.vectorSearch }), src: () => `GET /indexes('${R().index}')  → vectorSearch`,
+    async run(S, w) {
+      const s = sk('AzureOpenAIEmbeddingSkill'), c = chunkOf(doc);
+      S.append(el(`<div class="row"><div class="box" style="flex:1"><div class="tag">pages/0</div><div class="mono note" style="margin-top:4px">${esc(c.text.slice(0, 90).replace(/\r?\n/g, ' '))}…</div></div><div class="arrow">→</div><div class="box" style="flex:1;text-align:center"><div class="tag">${esc(s.modelName)}</div><div class="big">${s.dimensions}</div><div class="note">次元</div></div></div>`));
+      await w(600);
+      S.append(el(`<h3>text_vector <span class="schem">模式図：実際のベクトル値ではありません</span></h3>`));
+      let h = 0; for (const ch of c.text) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      const rnd = () => { h ^= h << 13; h >>>= 0; h ^= h >> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; };
+      const vals = Array.from({ length: 96 }, () => rnd() * 2 - 1);
+      const v = el(`<div class="vec"></div>`, null); S.append(v);
+      vals.forEach(() => { const i = document.createElement('i'); i.style.height = '1px'; v.append(i); });
+      await w(60);
+      [...v.children].forEach((i, k) => { i.style.height = `${Math.abs(vals[k]) * 100}%`; i.style.transform = `translateY(${vals[k] < 0 ? '50%' : '-50%'})`; });
+      await w(900);
+      S.append(el(`<p class="note">次に int8 へ量子化（各次元を 256 段階に丸めて約 1/4 のサイズに）。</p>`));
+      const v2 = el(`<div class="vec q"></div>`, null); S.append(v2);
+      vals.forEach(() => { const i = document.createElement('i'); i.style.height = '1px'; v2.append(i); });
+      await w(60);
+      [...v2.children].forEach((i, k) => { const qv = Math.round(vals[k] * 8) / 8; i.style.height = `${Math.abs(qv) * 100}%`; i.style.transform = `translateY(${qv < 0 ? '50%' : '-50%'})`; });
+      await w(700);
+      S.append(el(`<p class="note">量子化の段差は見やすくするため誇張しています。保存先はチャンク索引のフィールド <span class="mono">snippet_vector</span>（${s.dimensions} 次元）。</p>`));
+    }
+  },
+  {
+    key: 'triples', label: 'トリプル抽出', title: 'TripleExtractionSkill: オントロジーに沿ってトリプルを抽出', io: '/document/pages/* → raw_triples',
+    feat: ['Graph.TripleExtractionSkill', 'LLM 抽出（chat 完了モデル）', 'オントロジー整合（alignment）', 'grounding なし（ungrounded ID）'],
+    what: () => { const s = sk('TripleExtractionSkill'); return `チャンク本文を ${esc(s.chat?.modelName)} に渡し、オントロジーの 8 クラス・${Object.keys(PROPS).length} 関係に沿って（主語, 述語, 目的語）を抽出する（temperature ${s.extraction?.temperature}, reasoningEffort ${esc(s.extraction?.reasoningEffort)}）。述語は ${esc(s.alignment?.mode)} モードで信頼度 ${s.alignment?.minPredicateConfidence} 以上のものをオントロジーへ整合させる。外部の辞書と突き合わせる grounding は行わないため、エンティティ ID は <span class="mono">ungrounded:v2:&lt;hash&gt;</span> になり、表記が違えば別ノードになる。`; },
+    conf: () => { const s = { ...sk('TripleExtractionSkill') }; if (s.ontology) s.ontology = `（data/ontology.json を JSON-LD 化したもの。sha256 ${D.knowledgeSource.azureBlobParameters.graphExtraction.ontology.sha256.slice(0, 12)}…）`; return s; },
+    src: () => `GET /skillsets('${D.skillset.name}')  → skills[2]`,
+    async run(S, w) {
+      const c = chunkOf(doc), ts = byDoc[doc] || [];
+      const names = new Map();
+      for (const t of ts) { names.set(t.subject, t.subject_type); names.set(t.object, t.object_type); }
+      const sorted = [...names.keys()].sort((a, b) => b.length - a.length);
+      const marks = []; const used = new Array(c.text.length).fill(false);
+      for (const n of sorted) {
+        let i = c.text.indexOf(n);
+        while (i >= 0) {
+          if (!used.slice(i, i + n.length).some(Boolean)) { marks.push([i, n.length, n]); for (let k = i; k < i + n.length; k++) used[k] = true; }
+          i = c.text.indexOf(n, i + n.length);
+        }
+      }
+      marks.sort((a, b) => a[0] - b[0]);
+      let html = '', p = 0;
+      marks.forEach(([i, l, n], k) => { html += esc(c.text.slice(p, i)) + `<span class="hl" data-k="${k}" data-c="${TYPE_COLOR[names.get(n)]}">${esc(c.text.slice(i, i + l))}</span>`; p = i + l; });
+      html += esc(c.text.slice(p));
+      const found = sorted.filter(n => c.text.includes(n)).length;
+      const row = el(`<div class="row" style="align-items:flex-start"></div>`, null); S.append(row);
+      row.append(el(`<div style="flex:1;min-width:0"><h3>チャンク本文（エンティティの出現箇所）</h3><div class="textbox" style="max-height:400px">${html}</div><p class="note">抽出されたエンティティ ${names.size} 件のうち、本文中に同じ表記で現れるもの ${found} 件。残りはモデルが正規化した表記（例: 会社名を補った工場名）。</p></div>`));
+      const right = el(`<div style="flex:1.15;min-width:0"><h3>抽出されたトリプル <span id="tc">0</span> / ${ts.length}</h3><div class="trips" id="trips"></div></div>`); row.append(right);
+      for (const s of S.querySelectorAll('.hl')) { s.style.background = s.dataset.c + '55'; s.style.boxShadow = `inset 0 -2px 0 ${s.dataset.c}`; await w(70); }
+      if (!ts.length) { $('#trips').append(el(`<div class="box warn">この文書からはトリプルが 1 件も抽出されなかった。研修・規程の一般論が中心で、オントロジーの型（ロット・部品・工場など）に当てはまる固有の事実をほとんど含まないため。</div>`)); return; }
+      for (const t of ts) {
+        const pr = PROPS[t.predicate], ok = pr && pr.domain === t.subject_type && pr.range === t.object_type;
+        $('#trips').append(el(`<div class="trip" title="edge_hash ${esc(t.edge_hash)}&#10;subject_id ${esc(t.subject_id)}&#10;object_id ${esc(t.object_id)}&#10;p_confidence ${t.p_confidence} / edge_confidence ${t.edge_confidence}">${ent(t.subject, t.subject_type)}<span class="pred">─${esc(t.predicate)}→</span>${ent(t.object, t.object_type)}<span class="${ok ? 'ok' : 'ng'}" title="${ok ? 'オントロジーの domain / range に適合' : '不適合'}">${ok ? '✓' : '✗'}</span></div>`));
+        $('#tc').textContent = $('#trips').children.length;
+        $('#trips').scrollTop = 1e6; await w(110);
+      }
+      const t0 = ts[0];
+      S.append(el(`<p class="note">✓ = 述語の domain / range（例: ${esc(t0.predicate)} は ${esc(PROPS[t0.predicate]?.domain)} → ${esc(PROPS[t0.predicate]?.range)}）に主語・目的語の型が一致。信頼度は p_confidence ${t0.p_confidence}、s/o/edge_confidence ${t0.s_confidence}（grounding なしのため 0）。各行にカーソルを合わせると ID とハッシュを表示。</p>`));
+    }
+  },
+  {
+    key: 'project', label: '索引へ投影', title: 'インデックス プロジェクション: 2 つの索引へ書き込む', io: 'pages/* → チャンク索引 ／ raw_triples/* → グラフ索引',
+    feat: ['Index Projections（skipIndexingParentDocuments）', 'チャンク索引', 'グラフ索引（graphProfile: edgeList）'],
+    what: () => `親文書そのものは索引に入れず、ページ（チャンク）ごとに 1 レコードをチャンク索引へ、トリプルごとに 1 レコードをグラフ索引へ投影する。グラフ索引の各エッジは <span class="mono">chunk_id</span>（チャンク索引のキー）と <span class="mono">parent_id</span>（文書キー）を持ち、回答の来歴として原文チャンクに戻れる。`,
+    conf: () => D.skillset.indexProjections, src: () => `GET /skillsets('${D.skillset.name}')  → indexProjections`,
+    async run(S, w) {
+      const c = chunkOf(doc), ts = byDoc[doc] || [], uid = `${c.uidPrefix}_<親キー>_pages_${c.page}`;
+      const sel = D.skillset.indexProjections.selectors;
+      S.append(el(`<div class="row"><div class="box" style="flex:1"><div class="tag">/document/pages/*</div><div class="note">${esc(doc)} のチャンク 1 件 · トリプル ${ts.length} 件</div></div></div>`));
+      await w(500);
+      const svg = el(`<svg viewBox="0 0 600 40" style="width:100%;height:40px" aria-hidden="true"><path class="flow" d="M300 0 C300 20 150 20 150 40"/><path class="flow" d="M300 0 C300 20 450 20 450 40"/></svg>`); S.append(svg);
+      await w(400);
+      const row = el(`<div class="row" style="align-items:flex-start"></div>`, null); S.append(row);
+      const a = el(`<div class="box" style="flex:1;min-width:0"><div class="tag">チャンク索引 ${esc(R().index)}</div><table><tbody>
+        <tr><th>uid（キー）</th><td class="m">${esc(uid)}</td></tr>
+        <tr><th>snippet_parent_id</th><td class="m">&lt;親キー&gt;</td></tr>
+        <tr><th>snippet</th><td>${esc(c.text.slice(0, 70).replace(/\r?\n/g, ' '))}…</td></tr>
+        <tr><th>snippet_vector</th><td class="m">[${sk('AzureOpenAIEmbeddingSkill').dimensions} 次元]</td></tr>
+        <tr><th>blob_url</th><td class="m">…/${esc(D.datasource.container.name)}/${esc(doc)}</td></tr></tbody></table></div>`);
+      row.append(a); await w(500);
+      const b = el(`<div class="box" style="flex:1.4;min-width:0"><div class="tag">グラフ索引 ${esc(R().graphIndex)}</div><table><thead><tr><th>edge_hash</th><th>subject</th><th>predicate</th><th>object</th><th>chunk_id</th></tr></thead><tbody id="gt"></tbody></table><div class="note" id="gmore"></div></div>`);
+      row.append(b);
+      for (const t of ts.slice(0, 8)) { $('#gt').append(el(`<tr><td class="m">${esc(t.edge_hash.slice(0, 8))}…</td><td>${esc(t.subject)}</td><td class="m">${esc(t.predicate)}</td><td>${esc(t.object)}</td><td class="m">${esc(c.uidPrefix)}…_pages_${t.page}</td></tr>`, null)); await w(160); }
+      if (ts.length > 8) $('#gmore').textContent = `ほか ${ts.length - 8} 件`;
+      if (!ts.length) $('#gmore').textContent = 'この文書のトリプルは 0 件';
+      await w(300);
+      S.append(el(`<p class="note">グラフ索引のマッピング ${sel[1]?.mappings.length} 項目（例: <span class="mono">edge_hash ← raw_triples/*/id</span>）。エンティティ同士のエッジでは object_double / object_bool / object_datetime が空になるため、インデクサーはその都度「値が空」の警告を出す（${num(D.indexerRun.warningGroups.find(g => g.name.startsWith('Projection'))?.count || 0)} 件）。データの欠落ではない。</p>`));
+    }
+  },
+  {
+    key: 'graph', label: 'グラフ構築', title: 'グラフ索引 = エンティティグラフ（文書ごとに積み上がる）', io: `グラフ索引 → GQL で照会`,
+    feat: ['graphProfile（edgeList）', 'factId = edge_hash（同一事実の束ね）', 'provenanceIndexName（来歴）'],
+    what: () => `グラフ索引は 1 行 = 1 アサーション（どの文書のどのチャンクが述べたか）。同じ（主語, 述語, 目的語）は同じ edge_hash を持ち、1 つの事実として束ねられる。ノードは名前と型で決まるため、表記揺れは自動では統合されない（黄色の破線）。`,
+    conf: () => D.indexes.graph.graphProfile, src: () => `GET /indexes('${R().graphIndex}')  → graphProfile`,
+    async run(S, w) {
+      S.append(el(`<div class="counters"><div><div class="note">アサーション</div><div class="big" id="cA">0</div></div><div><div class="note">一意の事実（edge_hash）</div><div class="big" id="cF">0</div></div><div><div class="note">エンティティ</div><div class="big" id="cE">0</div></div><div><div class="note">処理中の文書</div><div class="mono" id="cD" style="padding-top:8px">—</div></div></div>`));
+      const svgW = S.clientWidth - 4, svgH = 440;
+      const svg = d3.select(S).append('svg').attr('id', 'g').attr('viewBox', `0 0 ${svgW} ${svgH}`).attr('role', 'img').attr('aria-label', 'エンティティグラフが文書ごとに積み上がる様子');
+      S.append(el(`<div class="legend">${Object.entries(TYPE_JA).map(([k, v]) => `<span><i style="background:${TYPE_COLOR[k]}"></i>${v}</span>`).join('')}<span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--warn)" stroke-dasharray="3 3" stroke-width="1.5"/></svg> 表記揺れ（同一実体の候補）</span><span>線の太さ = 裏付け文書数</span></div>`, null));
+      const gL = svg.append('g'), gA = svg.append('g'), gN = svg.append('g');
+      const nodes = new Map(), links = new Map(), seenAssert = [];
+      sim = d3.forceSimulation([]).force('charge', d3.forceManyBody().strength(-70)).force('center', d3.forceCenter(svgW / 2, svgH / 2))
+        .force('link', d3.forceLink([]).id(d => d.id).distance(46)).force('x', d3.forceX(svgW / 2).strength(.05)).force('y', d3.forceY(svgH / 2).strength(.08))
+        .force('collide', d3.forceCollide(10));
+      const aliasLinks = [];
+      const draw = curDoc => {
+        const N = [...nodes.values()], Lk = [...links.values()];
+        const al = aliasLinks.filter(a => nodes.has(a.s) && nodes.has(a.t)).map(a => ({ source: nodes.get(a.s), target: nodes.get(a.t) }));
+        sim.nodes(N); sim.force('link').links(Lk);
+        const l = gL.selectAll('line').data(Lk, d => d.key).join('line').attr('class', d => 'link' + (d.docs.has(curDoc) ? ' cur' : ''))
+          .attr('stroke-width', d => 0.8 + (d.docs.size - 1) * 1.6);
+        const a = gA.selectAll('line').data(al, d => d.source.id + '|' + d.target.id).join('line').attr('class', 'alias');
+        const n = gN.selectAll('g').data(N, d => d.id).join(en => { const g = en.append('g'); g.append('circle'); g.append('text').attr('dx', 8).attr('dy', 3); g.append('title'); return g; });
+        n.select('circle').attr('r', d => 4 + Math.min(6, d.deg * .5)).attr('fill', d => TYPE_COLOR[d.type] || '#999').attr('opacity', d => d.docs.has(curDoc) ? 1 : .55);
+        n.select('text').text(d => d.deg >= 4 || d.docs.has(curDoc) ? d.id : '');
+        n.select('title').text(d => `${d.id}（${d.type}）\n出現文書: ${[...d.docs].join(', ')}`);
+        sim.on('tick', () => {
+          for (const d of N) { d.x = Math.max(8, Math.min(svgW - 8, d.x)); d.y = Math.max(8, Math.min(svgH - 8, d.y)); }
+          l.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+          a.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+          n.attr('transform', d => `translate(${d.x},${d.y})`);
+        });
+        sim.alpha(RM ? 0 : .6).restart();
+        if (RM) { sim.stop(); for (let i = 0; i < 200; i++) sim.tick(); sim.on('tick')(); }
+      };
+      for (const g of ALIASES) for (let i = 1; i < g.names.length; i++) aliasLinks.push({ s: g.names[0], t: g.names[i] });
+      for (const c of D.chunks) {
+        $('#cD').textContent = c.doc;
+        for (const t of byDoc[c.doc] || []) {
+          seenAssert.push(t);
+          for (const [nm, ty] of [[t.subject, t.subject_type], [t.object, t.object_type]]) {
+            if (!nodes.has(nm)) nodes.set(nm, { id: nm, type: ty, deg: 0, docs: new Set(), x: svgW / 2 + (Math.random() - .5) * 60, y: svgH / 2 + (Math.random() - .5) * 60 });
+            const n = nodes.get(nm); n.deg++; n.docs.add(c.doc);
+          }
+          const k = t.edge_hash;
+          if (!links.has(k)) links.set(k, { key: k, source: t.subject, target: t.object, docs: new Set() });
+          links.get(k).docs.add(c.doc);
+        }
+        $('#cA').textContent = seenAssert.length; $('#cF').textContent = links.size; $('#cE').textContent = nodes.size;
+        draw(doc);
+        await w(c.doc === doc ? 1400 : 650);
+      }
+      $('#cD').textContent = '完了';
+      const multi = [...links.values()].filter(l => l.docs.size > 1).length;
+      S.append(el(`<p class="note">${seenAssert.length} 件のアサーションが ${links.size} 件の事実に束ねられ、うち ${multi} 件は 2 文書以上で裏付けられている。表記揺れの候補 ${ALIASES.length} 組は自動統合されないため、ナレッジベースの照会指示で CONTAINS や別名の OR 検索を使って補っている。</p>`));
+    }
+  },
+  {
+    key: 'sync', label: '同期と KB', title: '同期結果とナレッジベースへの接続', io: 'インデクサー実行 → PUT knowledgebases',
+    feat: ['ナレッジソースの状態 API', 'インデクサー実行履歴', 'Foundry IQ ナレッジベース'],
+    what: () => `インデクサーの 1 回の実行で ${D.indexerRun.itemsProcessed} 文書を処理し、失敗 ${D.indexerRun.itemsFailed} 件。完了後に scripts/setup_knowledge.py がナレッジベースを PUT し、このナレッジソースを検索・グラフ照会の対象にする。アプリはナレッジベース経由でグラフ索引を GQL で照会する。`,
+    conf: () => ({ status: D.status, indexerRun: D.indexerRun }), src: () => `GET /knowledgesources('${D.knowledgeSource.name}')/status ・ GET /indexers('${D.indexer.name}')/status`,
+    async run(S, w) {
+      const r = D.indexerRun, st = D.status.lastSynchronizationState, sec = (new Date(r.endTime) - new Date(r.startTime)) / 1000;
+      const row = el(`<div class="row"></div>`, null); S.append(row);
+      for (const [k, v, cls] of [['処理', r.itemsProcessed, 'ok'], ['失敗', r.itemsFailed, r.itemsFailed ? 'ng' : 'ok'], ['所要', `${Math.round(sec)} 秒`, ''], ['警告', r.warningCount, 'warn']]) {
+        row.append(el(`<div class="box" style="flex:1;text-align:center"><div class="note">${k}</div><div class="big ${cls}">${esc(v)}</div></div>`)); await w(300);
+      }
+      S.append(el(`<p class="note">実行 ${esc(r.startTime)} 〜 ${esc(r.endTime)}（mode: ${esc(r.mode)}、status: ${esc(r.status)}）。ナレッジソースの最終同期: 更新 ${st.itemsUpdatesProcessed} / 失敗 ${st.itemsUpdatesFailed} / スキップ ${st.itemsSkipped}。</p>`));
+      await w(400);
+      S.append(el(`<h3>警告の内訳（いずれもデータ欠落ではない）</h3>`));
+      const max = Math.max(...r.warningGroups.map(g => g.count));
+      for (const g of r.warningGroups) {
+        const why = g.name.startsWith('Projection') ? 'エンティティ同士のエッジでは数値・真偽・日時の目的語フィールドが空になる' : '任意入力（chunk_id、parent_id、chunk_label）が空。parent_id と chunk_id はプロジェクションで付与されている';
+        const b = el(`<div class="box" style="margin-bottom:8px"><div class="mono" style="font-size:11.5px">${esc(g.name)} — ${g.count} 件</div><div class="wbar" style="width:0"></div><div class="note">${esc(why)}</div><details><summary class="note">内訳</summary><pre class="json">${json(g.details)}</pre></details></div>`);
+        S.append(b); await w(60); b.querySelector('.wbar').style.width = `${g.count / max * 100}%`; await w(500);
+      }
+      S.append(el(`<div class="box mono" style="font-size:12px;margin-top:6px">PUT /knowledgebases('&lt;KB&gt;') { knowledgeSources: [{ name: "${esc(D.knowledgeSource.name)}" }], outputMode: "extractiveData", retrievalReasoningEffort: "medium" }</div>`));
+    }
+  },
+];
+
+/* ---------- UI ---------- */
+function renderRail() {
+  const rail = $('#rail');
+  rail.querySelectorAll('.st').forEach(n => n.remove());
+  STAGES.forEach((s, i) => {
+    const b = el(`<button class="st ${i < cur ? 'done' : ''} ${i === cur ? 'cur' : ''}" role="tab" aria-selected="${i === cur}" aria-label="ステップ ${i}: ${esc(s.label)}"><span class="dot">${i}</span><span class="lb">${esc(s.label)}</span></button>`, null);
+    b.onclick = () => { setPlaying(false); show(i); }; rail.append(b);
+  });
+  $('#prog').style.width = `${cur / (STAGES.length - 1) * 96}%`;
+}
+function renderSide() {
+  const s = STAGES[cur];
+  $('#side').innerHTML = `<h3 style="margin-top:0">使う機能</h3><div class="feat">${s.feat.map(f => `<span>${esc(f)}</span>`).join('')}</div>
+    <h3>何をしているか</h3><p>${s.what()}</p>
+    <h3>実際の設定（${esc(D.capturedAt)} 時点）</h3><pre class="json">${json(s.conf())}</pre>
+    <div class="src">取得元: ${esc(typeof s.src === 'function' ? s.src() : s.src)}</div>`;
+}
+async function show(i) {
+  const g = ++gen; cur = i;
+  if (sim) { sim.stop(); sim = null; }
+  const s = STAGES[i];
+  $('#stNo').textContent = `STEP ${i} / ${STAGES.length - 1}`; $('#stTitle').textContent = s.title; $('#stIO').textContent = s.io;
+  renderRail(); renderSide();
+  const S = $('#stage'); S.innerHTML = '';
+  try {
+    await s.run(S, waiter(g));
+    if (playing) { await waiter(g)(2200); if (i < STAGES.length - 1) show(i + 1); else setPlaying(false); }
+  } catch (e) { if (!(e instanceof Cancel)) { console.error(e); S.append(el(`<p class="err">描画エラー: ${esc(e.message)}</p>`, null)); } }
+}
+function setPlaying(p) {
+  playing = p;
+  $('#play use').setAttribute('href', p ? '#i-pause' : '#i-play');
+  $('#play').setAttribute('aria-pressed', String(p));
+}
+function selectDoc(d) { doc = d; $('#docSel').value = d; show(cur); }
+
+function renderVerify() {
+  const icon = { pass: '✓ 合格', warn: '! 注意', fail: '✗ 不合格' };
+  $('#vNote').textContent = `各項目はサーバー（/api/ingestion）がスナップショット・data/corpus・data/ontology.json を突き合わせて毎回計算している。スナップショット取得 ${D.capturedAt}（API ${D.apiVersion}）。`;
+  $('#checks').innerHTML = D.checks.map(c => `<div class="ck ${c.status}"><span class="st2 ${c.status === 'pass' ? 'ok' : c.status === 'warn' ? 'warn' : 'ng'}">${icon[c.status]}</span><div class="t">${esc(c.label)}</div><div class="d">${esc(c.detail)}</div>${c.evidence && (c.evidence.length ?? 1) ? `<details><summary>根拠</summary><pre class="json">${json(c.evidence, 2500)}</pre></details>` : ''}</div>`).join('');
+  const r = R(), v = `?api-version=${D.apiVersion}`;
+  $('#repro').textContent = [
+    `# Azure AI Search（Authorization: Bearer <https://search.azure.com のトークン>）`,
+    `GET /knowledgesources('${D.knowledgeSource.name}')${v}`,
+    `GET /knowledgesources('${D.knowledgeSource.name}')/status${v}`,
+    `GET /datasources('${r.datasource}')${v}`,
+    `GET /skillsets('${r.skillset}')${v}`,
+    `GET /indexers('${r.indexer}')${v}`,
+    `GET /indexers('${r.indexer}')/status${v}`,
+    `GET /indexes('${r.index}')${v}`,
+    `GET /indexes('${r.graphIndex}')${v}`,
+    `POST /indexes('${r.index}')/docs/search${v}        { "search": "*", "top": 1000 }`,
+    `POST /indexes('${r.graphIndex}')/docs/search${v}  { "search": "*", "top": 1000 }`,
+    ``,
+    `# スナップショットの再生成（azd 環境が必要）`,
+    `python scripts/export_ingestion_snapshot.py`,
+  ].join('\n');
+}
+async function drift() {
+  try {
+    const r = await fetch('/api/graph'); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const g = await r.json();
+    const key = (s, p, o, d) => `${s}\u0001${p}\u0001${o}\u0001${d}`;
+    const count = arr => arr.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map());
+    const A = count(D.triples.map(t => key(t.subject, t.predicate, t.object, t.doc)));
+    const B = count(g.edges.map(e => key(e.source, e.predicate, e.target, e.doc)));
+    let onlyA = 0, onlyB = 0;
+    for (const [k, n] of A) onlyA += Math.max(0, n - (B.get(k) || 0));
+    for (const [k, n] of B) onlyB += Math.max(0, n - (A.get(k) || 0));
+    const same = !onlyA && !onlyB;
+    $('#drift').innerHTML = `<span class="${same ? 'ok' : 'warn'}">${same ? '✓ 一致' : '! 差分あり'}</span> — スナップショット ${D.triples.length} 件 / ライブのグラフ索引 ${g.edges.length} 件（${esc(g.graphIndex)}）。（主語, 述語, 目的語, 文書）の多重集合で比較: スナップショットのみ ${onlyA} 件、ライブのみ ${onlyB} 件。${same ? '' : '再取り込み後は scripts/export_ingestion_snapshot.py でスナップショットを更新する。'}`;
+  } catch (e) {
+    $('#drift').innerHTML = `<span class="warn">ライブのグラフ索引に接続できないため比較を省略</span>（${esc(e.message)}）。表示はスナップショットのみに基づく。`;
+  }
+}
+
+async function init() {
+  try {
+    const [d, corpus] = await Promise.all([fetch('/api/ingestion').then(r => { if (!r.ok) throw new Error(`/api/ingestion HTTP ${r.status}`); return r.json(); }), fetch('/api/corpus').then(r => r.ok ? r.json() : []).catch(() => [])]);
+    D = d; for (const c of corpus) CORPUS[c.doc] = c.title;
+  } catch (e) { $('#stage').innerHTML = `<p class="err">取り込みスナップショットを読み込めませんでした: ${esc(e.message)}</p>`; return; }
+  for (const t of D.triples) (byDoc[t.doc] ||= []).push(t);
+  for (const t of D.triples) (factDocs[t.edge_hash] ||= new Set()).add(t.doc);
+  for (const n of D.ontology['@graph'] || []) if (n['@type'] === 'owl:ObjectProperty') PROPS[n['@id'].replace(/^sc:/, '')] = { domain: n['rdfs:domain']['@id'].replace(/^sc:/, ''), range: n['rdfs:range']['@id'].replace(/^sc:/, ''), comment: n['rdfs:comment'] };
+  ALIASES = (D.checks.find(c => c.id === 'aliases') || {}).evidence || [];
+  const qd = new URLSearchParams(location.search).get('doc');
+  if (qd && chunkOf(qd)) doc = qd; else if (!chunkOf(doc)) doc = D.chunks[0].doc;
+  $('#docSel').innerHTML = D.chunks.map(c => `<option value="${esc(c.doc)}">${esc(c.doc)}（トリプル ${(byDoc[c.doc] || []).length}）</option>`).join('');
+  $('#docSel').value = doc;
+  $('#docSel').onchange = e => selectDoc(e.target.value);
+  const s = D.status.lastSynchronizationState;
+  $('#meta').innerHTML = [['取得', D.capturedAt.replace('T', ' ').replace(/\.\d+Z$|Z$/, ' UTC')], ['API', D.apiVersion], ['ナレッジソース', D.knowledgeSource.name], ['文書', D.chunks.length], ['トリプル', D.triples.length], ['処理/失敗', `${s.itemsUpdatesProcessed}/${s.itemsUpdatesFailed}`]]
+    .map(([k, v]) => `<span class="chip">${k} <b>${esc(v)}</b></span>`).join('');
+  $('#prev').onclick = () => { setPlaying(false); show(Math.max(0, cur - 1)); };
+  $('#next').onclick = () => { setPlaying(false); show(Math.min(STAGES.length - 1, cur + 1)); };
+  $('#replay').onclick = () => show(cur);
+  $('#play').onclick = () => { if (playing) { setPlaying(false); gen++; } else { setPlaying(true); show(cur === STAGES.length - 1 ? 0 : cur); } };
+  $('#speed').onchange = e => { speed = +e.target.value; };
+  addEventListener('keydown', e => {
+    if (e.target.closest('select,input,textarea')) return;
+    if (e.key === 'ArrowRight') $('#next').click();
+    else if (e.key === 'ArrowLeft') $('#prev').click();
+    else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); $('#play').click(); }
+    else if (e.key === 'r' || e.key === 'R') $('#replay').click();
+  });
+  renderVerify(); drift(); show(0);
+}
+init();
+</script>
+</body>
+</html>

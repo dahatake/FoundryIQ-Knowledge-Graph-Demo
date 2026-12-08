@@ -60,6 +60,7 @@ initTheme();
 $$('.tab').forEach(b => b.onclick = () => {
   $$('.tab').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-current', x === b ? 'page' : 'false'); });
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + b.dataset.view));
+  if (b.dataset.view === 'ingest' && !$('#ingestFrame').src) $('#ingestFrame').src = $('#ingestFrame').dataset.src;
   if (b.dataset.view === 'arch' && A.spec) { fitArch(); if (A.flow && A.last[A.flow.id] && !A.live) selectFlow(A.flow.id); }
 });
 

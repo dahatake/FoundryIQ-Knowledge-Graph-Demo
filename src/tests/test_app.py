@@ -143,6 +143,36 @@ class ComparisonTests(unittest.IsolatedAsyncioTestCase):
         for path in ("/", "/static/app.js"):
             self.assertEqual(client.get(path).headers["cache-control"], "no-cache", path)
 
+    def test_ingestion_snapshot_matches_local_corpus_and_ontology(self):
+        from fastapi.testclient import TestClient
+        r = TestClient(main.app).get("/api/ingestion")
+        self.assertEqual(r.status_code, 200)
+        self.assertNotRegex(r.text, r"\{token\}")
+        checks = {c["id"]: c for c in r.json()["checks"]}
+        self.assertEqual([c for c in checks.values() if c["status"] == "fail"], [])
+        for cid in ("corpus", "ontology-hash", "domain-range", "predicates", "sync", "provenance"):
+            self.assertEqual(checks[cid]["status"], "pass", cid)
+        self.assertIn(["北陸化成", "北陸化成株式会社"], [sorted(g["names"]) for g in checks["aliases"]["evidence"]])
+
+    def test_ingestion_checks_flag_mismatches(self):
+        onto = {"@graph": [{"@id": "sc:supplies", "rdfs:domain": {"@id": "sc:Company"}, "rdfs:range": {"@id": "sc:Part"}}]}
+        snap = {"chunks": [{"doc": "a.md", "page": 0, "text": "別の本文"}],
+                "triples": [{"subject": "X", "subject_type": "Part", "predicate": "supplies", "object": "Y",
+                             "object_type": "Part", "doc": "a.md", "edge_hash": "h"}]}
+        checks = {c["id"]: c["status"] for c in main.ingestion_checks(snap, onto, {"a.md": "本文", "b.md": "本文"})}
+        self.assertEqual(checks["corpus"], "fail")
+        self.assertEqual(checks["ontology-hash"], "fail")
+        self.assertEqual(checks["domain-range"], "fail")
+        self.assertEqual(checks["no-triples"], "warn")
+
+    def test_ingestion_tab_is_served(self):
+        from fastapi.testclient import TestClient
+        client = TestClient(main.app)
+        self.assertIn('data-view="ingest"', client.get("/").text)
+        page = client.get("/static/ingestion.html")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("データ取り込みプロセス", page.text)
+
 
 if __name__ == "__main__":
     unittest.main()

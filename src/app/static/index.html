@@ -69,6 +69,7 @@
     <button class="tab" aria-current="false" data-view="why"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg> なぜグラフか</button>
     <button class="tab" aria-current="false" data-view="docs"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg> 原本 15 文書</button>
     <button class="tab" aria-current="false" data-view="arch"><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg> Azureアプリケーション アーキテクチャ</button>
+       <button class="tab" aria-current="false" data-view="ingest"><svg class="i" aria-hidden="true"><use href="#i-database"/></svg> データ取り込みプロセス</button>
   </nav>
   <div class="theme" role="radiogroup" aria-label="配色テーマ">
     <button type="button" role="radio" aria-checked="false" data-theme="light" aria-label="ライト" title="ライト"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -212,6 +213,11 @@
       <div class="arch-cards" id="archCards"></div>
       <div class="arch-trace"><h3>実測トレース（calls）</h3><div id="archTrace" class="muted">「実リクエストで再生」を押すか、対決タブで質問すると、アプリが実際に呼び出した Azure API の順序・状態・所要時間・サイズを表示します。</div></div>
     </div>
+  </section>
+
+  <!-- データ取り込みプロセス -->
+  <section id="view-ingest" class="view">
+    <iframe id="ingestFrame" title="データ取り込みプロセス（原本からグラフ索引まで）" data-src="/static/ingestion.html"></iframe>
   </section>
 </main>
 

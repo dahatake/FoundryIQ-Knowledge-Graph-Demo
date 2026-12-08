@@ -125,6 +125,28 @@ Decision は自由形式の目標を作成するモデルとしてではなく�
 - 「Foundry IQ 内部」と表示されるステップは、サービス内部の処理です。アプリから直接観測できるのは retrieve の総時間と `activity` の要約だけで、内部の個々の通信を計測しているわけではありません。
 - [test_architecture.py](src/tests/test_architecture.py) は、次の不一致を検出します。図にないリソースが Bicep に宣言されている、または図にあるリソースが Bicep にない。ステップが参照する API ルートやコード断片が存在しない。コンポーネントがゾーンからはみ出している。
 
+### データ取り込みプロセス タブ
+
+「データ取り込みプロセス」タブ（[ingestion.html](src/app/static/ingestion.html)）では、原本の Markdown 15 文書をアニメーションで追跡します。どの Azure AI Search の機能でどう加工され、チャンク索引とグラフ索引（エンティティグラフ）に保存されたかを、次の 10 ステップで再生します。
+
+原本 → Blob 投入 → ナレッジソース → インデクサー → 分割 → 埋め込み → トリプル抽出 → 索引へ投影 → グラフ構築 → 同期と KB
+
+- 各ステップでは、使う機能、処理内容、デプロイ済みの実際の設定 JSON、取得元の REST 呼び出しを表示します。
+- 追跡する文書を選ぶと、その文書のチャンクとトリプルが強調されます。`?doc=d05` のように URL で指定することもできます。
+- 表示内容は、デプロイ済みサービスから取得した [snapshot.json](data/ingestion/snapshot.json) に基づきます。この中身は、ナレッジソース・データソース・スキルセット・インデクサー（実行結果を含む）・両索引の定義と全ドキュメントです。
+- 埋め込みベクトルの棒グラフだけは実値ではない模式図です。
+- スナップショットは、azd 環境で `python scripts\export_ingestion_snapshot.py` を実行すると再生成できます。この処理は読み取り専用です。環境固有のリソーストークンは `{token}` に置き換え、接続文字列とベクトル値は保存しません。
+- `GET /api/ingestion` はスナップショットを返すと同時に、ローカルの原本とオントロジーとの照合結果（`checks`）を毎回計算して返します。照合する項目は次のとおりです。
+  - チャンク本文が原本と一致する
+  - デプロイ済みオントロジーの SHA-256 が [ontology.json](data/ontology.json) と一致する
+  - 全トリプルが domain / range に適合する
+  - 定義した関係がすべて抽出されている
+  - インデクサーが失敗なく処理した
+  - 全トリプルの来歴が原本に解決できる
+  - 表記揺れで分かれたノードの組
+  - 複数文書で裏付けられた事実の数
+- 画面下部では、スナップショットとライブの `GET /api/graph`（グラフ索引）を（主語, 述語, 目的語, 文書）の多重集合で比較し、差分を表示します。原本の再取り込み後に差分が出た場合は、スナップショットを再生成してください。
+
 ## 評価と再検証
 
 正解・許容表記・誤検出対象・必要な根拠文書は [ground_truth.json](data/eval/ground_truth.json) にあります。正解データは原本から作成した合成ベンチマークであり、独立した第三者によるラベル監査は未実施です。
@@ -240,9 +262,9 @@ python scripts\setup_knowledge.py --recreate
 ## 主なファイル
 
 - [原本](data/corpus/) / [オントロジー](data/ontology.json) / [正解](data/eval/ground_truth.json)
-- [FastAPI](src/app/main.py) / [UI](src/app/static/) / [アーキテクチャ定義](data/architecture.json)
+- [FastAPI](src/app/main.py) / [UI](src/app/static/) / [アーキテクチャ定義](data/architecture.json) / [取り込みスナップショット](data/ingestion/snapshot.json)
 - [Bicep](infra/) / [azd 定義](azure.yaml)
-- [ナレッジ構築](scripts/setup_knowledge.py) / [代替投入](scripts/upload_via_container.py) / [反復評価](scripts/run_eval.py)
+- [ナレッジ構築](scripts/setup_knowledge.py) / [代替投入](scripts/upload_via_container.py) / [反復評価](scripts/run_eval.py) / [取り込みスナップショット取得](scripts/export_ingestion_snapshot.py)
 
 ## 一次資料・参考実装
 

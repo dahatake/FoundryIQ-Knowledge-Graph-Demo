@@ -11,7 +11,9 @@ from __future__ import annotations
 import asyncio
 import base64
 import binascii
+import collections
 import contextvars
+import hashlib
 import json
 import os
 import re
@@ -494,6 +496,99 @@ async def info():
 @app.get("/api/ontology")
 async def ontology():
     return json.loads((DATA / "ontology.json").read_text(encoding="utf-8"))
+
+
+def _alias_key(name: str) -> str:
+    return re.sub(r"株式会社|[\s　の]", "", name)
+
+
+def ingestion_checks(snap: dict, onto: dict, corpus: dict[str, str]) -> list[dict]:
+    """スナップショット（Azure の実応答）を、ローカル原本とオントロジーで機械的に照合する。"""
+    checks: list[dict] = []
+
+    def add(cid: str, label: str, ok: bool | None, detail: str, evidence: Any = None):
+        checks.append({"id": cid, "label": label, "status": "pass" if ok else ("warn" if ok is None else "fail"),
+                       "detail": detail, "evidence": evidence})
+
+    pages: dict[str, list[dict]] = {}
+    for c in snap.get("chunks", []):
+        pages.setdefault(c["doc"], []).append(c)
+    unify = lambda s: s.replace("\r\n", "\n").strip()
+    same = [d for d, text in corpus.items()
+            if d in pages and unify("".join(p["text"] for p in sorted(pages[d], key=lambda p: p["page"]))) == unify(text)]
+    add("corpus", "チャンク本文 = ローカル原本", len(same) == len(corpus) == len(pages),
+        f"{len(same)}/{len(corpus)} 文書が改行コードと末尾空白を除いて一致（索引側 {len(pages)} 文書）",
+        sorted(set(corpus) ^ set(same)))
+
+    deployed = ((snap.get("knowledgeSource", {}).get("azureBlobParameters") or {}).get("graphExtraction") or {}).get("ontology", {})
+    local = hashlib.sha256(json.dumps(onto, ensure_ascii=False).encode("utf-8")).hexdigest()
+    add("ontology-hash", "デプロイ済みオントロジー = data/ontology.json", deployed.get("sha256") == local,
+        f"SHA-256 {local[:12]}… / デプロイ側 {str(deployed.get('sha256'))[:12]}…")
+
+    props = {x["@id"].split(":")[-1]: (x["rdfs:domain"]["@id"].split(":")[-1], x["rdfs:range"]["@id"].split(":")[-1])
+             for x in onto.get("@graph", []) if "rdfs:domain" in x}
+    triples = snap.get("triples", [])
+    bad = [f"({t['subject_type']}){t['subject']} -{t['predicate']}-> ({t['object_type']}){t['object']}"
+           for t in triples if props.get(t["predicate"]) != (t["subject_type"], t["object_type"])]
+    add("domain-range", "全トリプルがオントロジーの domain / range に適合", not bad,
+        f"{len(triples) - len(bad)}/{len(triples)} 件が適合", bad[:20])
+    used = {t["predicate"] for t in triples}
+    add("predicates", "定義した関係がすべて抽出された", used >= set(props),
+        f"{len(used & set(props))}/{len(props)} 種類を使用", sorted(set(props) - used))
+
+    run = snap.get("indexerRun", {})
+    add("sync", "インデクサーが全原本を失敗なく処理",
+        run.get("status") == "success" and run.get("itemsProcessed") == len(corpus) and not run.get("itemsFailed") and not run.get("errors"),
+        f"処理 {run.get('itemsProcessed')} / 失敗 {run.get('itemsFailed')} / エラー {len(run.get('errors') or [])}")
+    if run.get("warningCount"):
+        add("warnings", "警告", None, f"{run['warningCount']} 件（内容は取り込みステップを参照）",
+            [{"name": g["name"], "count": g["count"]} for g in run.get("warningGroups", [])])
+
+    by_doc = collections.Counter(t["doc"] for t in triples)
+    add("provenance", "全トリプルの来歴が原本に解決できる", all(t.get("doc") in corpus for t in triples),
+        f"{sum(by_doc.values())} 件が {len(by_doc)} 文書に帰属")
+    empty = sorted(set(corpus) - set(by_doc))
+    add("no-triples", "トリプルが抽出されなかった文書", None if empty else True,
+        ("、".join(empty) + " はオントロジーの型に合うエンティティを含まない") if empty else "なし", empty)
+
+    # 同じ型で、正規化した名前の一方が他方を含むノードを同じ組にまとめる（union-find）
+    nodes = sorted({(t[s], t[f"{s}_type"]) for t in triples for s in ("subject", "object")})
+    parent = {n: n for n in nodes}
+
+    def root(n):
+        while parent[n] != n:
+            n = parent[n]
+        return n
+    for a in nodes:
+        for b in nodes:
+            ka, kb = _alias_key(a[0]), _alias_key(b[0])
+            if a < b and a[1] == b[1] and min(len(ka), len(kb)) >= 2 and (ka in kb or kb in ka):
+                parent[root(b)] = root(a)
+    grouped: dict[tuple[str, str], list[str]] = {}
+    for n in nodes:
+        grouped.setdefault(root(n), []).append(n[0])
+    alias = [{"type": r[1], "names": v} for r, v in sorted(grouped.items(), key=lambda x: (x[0][1], x[0][0])) if len(v) > 1]
+    add("aliases", "表記揺れで分かれたノード（自動統合されない）", None if alias else True,
+        f"{len(alias)} 組。グラフ照会では CONTAINS や別名展開で補う", alias)
+
+    facts: dict[str, set[str]] = {}
+    for t in triples:
+        facts.setdefault(t["edge_hash"], set()).add(t["doc"])
+    multi = sum(1 for d in facts.values() if len(d) > 1)
+    add("corroboration", "複数文書で裏付けられた事実", True,
+        f"アサーション {len(triples)} 件 → 一意の事実（edge_hash）{len(facts)} 件。うち {multi} 件は 2 文書以上から抽出")
+    return checks
+
+
+@app.get("/api/ingestion")
+async def ingestion():
+    p = DATA / "ingestion" / "snapshot.json"
+    if not p.exists():
+        raise HTTPException(404, "取り込みスナップショットがありません。scripts/export_ingestion_snapshot.py を実行してください。")
+    snap = json.loads(p.read_text(encoding="utf-8"))
+    onto = json.loads((DATA / "ontology.json").read_text(encoding="utf-8"))
+    corpus = {f.name: f.read_text(encoding="utf-8") for f in sorted((DATA / "corpus").glob("*.md"))}
+    return {**fill(snap, architecture_names()), "ontology": onto, "checks": ingestion_checks(snap, onto, corpus)}
 
 
 @app.get("/health")
