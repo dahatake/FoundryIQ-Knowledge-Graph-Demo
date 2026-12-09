@@ -41,8 +41,35 @@ KS = os.getenv("KNOWLEDGE_SOURCE_NAME", "ks-supplychain-graph")
 KB = os.getenv("KNOWLEDGE_BASE_NAME", "kb-supplychain-graph")
 GRAPH = os.getenv("GRAPH_NAME", "supplychain")
 TOP_K = int(os.getenv("BASELINE_TOP_K", "5"))
+ALLOWED_EMAIL_DOMAIN = os.getenv("ALLOWED_EMAIL_DOMAIN", "").strip().lower().lstrip("@")
+PUBLIC_PATHS = {"/health"}
 
 app = FastAPI(title="Foundry IQ Knowledge Graph Demo")
+
+
+def principal_emails(headers) -> set[str]:
+    """Container Apps の組み込み認証が注入したヘッダーから、サインイン者のメール/UPN を集める。"""
+    names = {headers.get("x-ms-client-principal-name", "")}
+    raw = headers.get("x-ms-client-principal", "")
+    if raw:
+        try:
+            claims = json.loads(base64.b64decode(raw + "=" * (-len(raw) % 4)))["claims"]
+            names |= {c.get("val", "") for c in claims if c.get("typ", "").rsplit("/", 1)[-1] in {"preferred_username", "upn", "email", "emailaddress"}}
+        except (binascii.Error, ValueError, KeyError, TypeError):
+            pass
+    return {n.strip().lower() for n in names if "@" in n}
+
+
+@app.middleware("http")
+async def require_email_domain(request, call_next):
+    # 組み込み認証の背後での多層防御。許可ドメイン以外を有料の推論 API に到達させない
+    if ALLOWED_EMAIL_DOMAIN and request.url.path not in PUBLIC_PATHS:
+        emails = principal_emails(request.headers)
+        if not emails:
+            return JSONResponse({"detail": "サインインが必要です。"}, status_code=401)
+        if not any(e.endswith("@" + ALLOWED_EMAIL_DOMAIN) for e in emails):
+            return JSONResponse({"detail": f"@{ALLOWED_EMAIL_DOMAIN} のアカウントのみ利用できます。"}, status_code=403)
+    return await call_next(request)
 cred = DefaultAzureCredential()
 http = httpx.AsyncClient(timeout=180)
 _cache: dict[str, Any] = {}

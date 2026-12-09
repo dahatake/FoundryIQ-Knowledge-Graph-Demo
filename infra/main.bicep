@@ -37,6 +37,15 @@ param budgetStartDate string = utcNow('yyyy-MM-01')
 @description('azd deploy 済みのアプリイメージ。空の場合（初回）は公開の初期イメージを使用。再 provision でアプリが初期画面に戻るのを防ぐ')
 param webImageName string = ''
 
+@description('Entra 認証用アプリ登録の clientId。空なら認証を使わず allowedClientCidr の IP 制限だけで保護')
+param authClientId string = ''
+
+@description('サインインに使う Entra テナント ID。空ならデプロイ先テナント。Microsoft 本社テナントは 72f988bf-86f1-41af-91ab-2d7cd011db47')
+param authTenantId string = ''
+
+@description('認証有効時にアプリ側でも許可するメールドメイン')
+param allowedEmailDomain string = 'microsoft.com'
+
 var tags = { 'azd-env-name': environmentName, scenario: 'foundry-iq-knowledge-graph-demo' }
 
 resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
@@ -61,6 +70,9 @@ module resources 'resources.bicep' = {
     monthlyBudgetAmount: monthlyBudgetAmount
     budgetStartDate: budgetStartDate
     webImageName: webImageName
+    authClientId: authClientId
+    authTenantId: empty(authTenantId) ? tenant().tenantId : authTenantId
+    allowedEmailDomain: allowedEmailDomain
   }
 }
 

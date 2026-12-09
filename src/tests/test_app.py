@@ -1,4 +1,5 @@
 import base64
+import json
 import unittest
 from unittest.mock import AsyncMock, patch
 
@@ -172,6 +173,23 @@ class ComparisonTests(unittest.IsolatedAsyncioTestCase):
         page = client.get("/static/ingestion.html")
         self.assertEqual(page.status_code, 200)
         self.assertIn("データ取り込みプロセス", page.text)
+
+    def test_email_domain_gate(self):
+        from fastapi.testclient import TestClient
+        client = TestClient(main.app)
+
+        def principal(upn):
+            claims = {"claims": [{"typ": "preferred_username", "val": upn}]}
+            return {"X-MS-CLIENT-PRINCIPAL": base64.b64encode(json.dumps(claims).encode()).decode().rstrip("=")}
+
+        with patch.object(main, "ALLOWED_EMAIL_DOMAIN", "microsoft.com"):
+            self.assertEqual(client.get("/health").status_code, 200)
+            self.assertEqual(client.get("/").status_code, 401)
+            self.assertEqual(client.get("/", headers=principal("alice@contoso.com")).status_code, 403)
+            self.assertEqual(client.get("/", headers=principal("bob@notmicrosoft.com")).status_code, 403)
+            self.assertEqual(client.get("/", headers=principal("Carol@Microsoft.com")).status_code, 200)
+            self.assertEqual(client.get("/", headers={"X-MS-CLIENT-PRINCIPAL-NAME": "dave@microsoft.com"}).status_code, 200)
+        self.assertEqual(client.get("/").status_code, 200)
 
 
 if __name__ == "__main__":

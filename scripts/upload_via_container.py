@@ -112,7 +112,8 @@ class Management:
 
 
 def _wake(http: httpx.Client, endpoint: str):
-    response = http.get(endpoint, timeout=90)
+    # /health は Entra 認証の対象外なので、サインインなしでレプリカを起こせる
+    response = http.get(endpoint.rstrip("/") + "/health", timeout=90)
     if response.status_code == 403:
         raise RuntimeError("デモ画面のアクセス制限によりアプリを起動できません。現在の送信元 IP を "
                            "DEMO_ALLOWED_CIDR に設定して azd provision を実行してください。")

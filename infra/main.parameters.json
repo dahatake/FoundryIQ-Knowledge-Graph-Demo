@@ -11,6 +11,9 @@
     "decisionCapacity": { "value": "${DECISION_CAPACITY=20}" },
     "allowedClientCidr": { "value": "${DEMO_ALLOWED_CIDR}" },
     "monthlyBudgetAmount": { "value": "${BUDGET_AMOUNT=50}" },
-    "webImageName": { "value": "${SERVICE_WEB_IMAGE_NAME=}" }
+    "webImageName": { "value": "${SERVICE_WEB_IMAGE_NAME=}" },
+    "authClientId": { "value": "${AUTH_CLIENT_ID=}" },
+    "authTenantId": { "value": "${AUTH_TENANT_ID=}" },
+    "allowedEmailDomain": { "value": "${ALLOWED_EMAIL_DOMAIN=microsoft.com}" }
   }
 }

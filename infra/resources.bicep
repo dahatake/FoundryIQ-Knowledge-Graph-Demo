@@ -10,6 +10,9 @@ param allowedClientCidr string
 param monthlyBudgetAmount int
 param budgetStartDate string
 param webImageName string
+param authClientId string
+param authTenantId string
+param allowedEmailDomain string
 
 var token = toLower(uniqueString(subscription().id, resourceGroup().id, environmentName))
 var chatModel = 'gpt-6.2-sol'
@@ -23,6 +26,13 @@ var corpusContainer = 'corpus'
 var knowledgeSourceName = 'ks-supplychain-graph'
 var knowledgeBaseName = 'kb-supplychain-graph'
 var graphName = 'supplychain'
+var useEntraAuth = !empty(authClientId)
+var ipRules = [for (cidr, i) in split(allowedClientCidr, ','): {
+  name: 'demo-presenter-${i}'
+  action: 'Allow'
+  ipAddressRange: trim(cidr)
+  description: 'Only the demo network may invoke the paid inference APIs.'
+}]
 
 resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
   name: 'demo-monthly'
@@ -263,12 +273,8 @@ resource web 'Microsoft.App/containerApps@2024-03-01' = {
         targetPort: 80
         transport: 'auto'
         allowInsecure: false
-        ipSecurityRestrictions: [for (cidr, i) in split(allowedClientCidr, ','): {
-          name: 'demo-presenter-${i}'
-          action: 'Allow'
-          ipAddressRange: trim(cidr)
-          description: 'Only the demo network may invoke the paid inference APIs.'
-        }]
+        // Entra 認証を有効にしたら、IP ではなくサインイン済みの許可ドメインのユーザーで制限する
+        ipSecurityRestrictions: useEntraAuth ? [] : ipRules
       }
       registries: [{ server: registry.properties.loginServer, identity: appIdentity.id }]
     }
@@ -291,6 +297,7 @@ resource web 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'KNOWLEDGE_SOURCE_NAME', value: knowledgeSourceName }
             { name: 'KNOWLEDGE_BASE_NAME', value: knowledgeBaseName }
             { name: 'GRAPH_NAME', value: graphName }
+            { name: 'ALLOWED_EMAIL_DOMAIN', value: useEntraAuth ? allowedEmailDomain : '' }
           ]
         }
       ]
@@ -298,6 +305,28 @@ resource web 'Microsoft.App/containerApps@2024-03-01' = {
     }
   }
   dependsOn: [acrPull]
+}
+
+resource webAuth 'Microsoft.App/containerApps/authConfigs@2024-03-01' = if (useEntraAuth) {
+  parent: web
+  name: 'current'
+  properties: {
+    platform: { enabled: true }
+    globalValidation: {
+      unauthenticatedClientAction: 'RedirectToLoginPage'
+      redirectToProvider: 'azureactivedirectory'
+      excludedPaths: ['/health']
+    }
+    identityProviders: {
+      azureActiveDirectory: {
+        registration: {
+          clientId: authClientId
+          openIdIssuer: '${environment().authentication.loginEndpoint}${authTenantId}/v2.0'
+        }
+        validation: { allowedAudiences: [authClientId] }
+      }
+    }
+  }
 }
 
 // ---------- RBAC ----------
