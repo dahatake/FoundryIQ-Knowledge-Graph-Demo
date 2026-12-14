@@ -173,6 +173,31 @@ python scripts\run_eval.py --trials 3 --top-k 15 --output data\eval\new-k15.json
 Docker ビルド中に [回帰テスト](src/tests/test_app.py) と [アーキテクチャ定義の整合テスト](src/tests/test_architecture.py) を実行します。来歴解析、blob キー復号、否定文中の列挙対象・経路の順序、API エラー、検索取得数、Azure 呼び出しの記録（再試行・トークンキャッシュ）、図の定義とコード・ルートの整合を検証します。Bicep との照合はリポジトリ上で `python -m unittest src.tests.test_architecture -v` を実行したときだけ行われます（`infra/` はイメージに含めないため）。
 ナレッジ構築スクリプトは `python -m unittest discover -s scripts\tests -v` で検証できます。同期待機、トークン期限、代替投入の既定無効・権限条件・失敗時の後片付け・転送データの整合性を対象とする18件が成功しています。モックを使うテストは Azure 上の権限反映や実際の Blob 投入を保証しません。
 
+## ローカルで実行
+
+デプロイ済みの azd 環境と、その Azure リソースにアクセスできる Azure CLI のサインインが必要です。次はリポジトリのルートから PowerShell で実行します。
+
+```powershell
+python -m pip install -r src\requirements.txt
+az login
+azd env select kgdemo
+$values = azd env get-values --output json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw "azd 環境の読み込みに失敗しました。" }
+foreach ($name in @('SEARCH_ENDPOINT', 'OPENAI_ENDPOINT', 'FOUNDRY_ENDPOINT')) {
+    if (-not $values.$name) { throw "azd 環境に $name がありません。" }
+}
+foreach ($name in @('SEARCH_ENDPOINT', 'OPENAI_ENDPOINT', 'FOUNDRY_ENDPOINT',
+    'CHAT_DEPLOYMENT', 'CHAT_MODEL', 'EMBEDDING_DEPLOYMENT', 'DECISION_DEPLOYMENT',
+    'IQ_MODEL', 'KNOWLEDGE_SOURCE_NAME', 'KNOWLEDGE_BASE_NAME', 'GRAPH_NAME')) {
+    if ($values.$name) { [Environment]::SetEnvironmentVariable($name, $values.$name, 'Process') }
+}
+[Environment]::SetEnvironmentVariable('ALLOWED_EMAIL_DOMAIN', '', 'Process')
+Set-Location src
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+ブラウザーで `http://127.0.0.1:8000/` を開きます。接続先を渡さず起動すると検索時に `UnsupportedProtocol` が発生します。ローカルでは Container Apps の組み込み認証がないためドメイン制限を無効にし、外部からアクセスできないループバックアドレスに限定しています。検索やモデルの呼び出しには Azure の利用料金が発生します。
+
 ## Azure へのデプロイ
 
 ### 必要なもの
@@ -220,6 +245,7 @@ azd provision
 
 サインインできるのは、`AUTH_TENANT_ID` のテナントに存在するユーザーだけです。メンバーとゲストのどちらでも構いません。
 
+- `AADSTS700016` が発生した場合は、`AUTH_CLIENT_ID` と認証先の `AUTH_TENANT_ID` を確認してください。シングルテナントのアプリ登録では、その登録先テナントを指定する必要があります。修正後は `azd provision` で認証設定を反映します。
 - Microsoft 社員全員を対象にする場合は、Microsoft 本社テナント（`72f988bf-86f1-41af-91ab-2d7cd011db47`）にアプリを登録します。登録には Service Tree ID（`serviceManagementReference`）が必要です。
 - FDPO などの検証用テナントでは、マルチテナントのアプリ登録がポリシーで禁止されている場合があります。その場合、サインインできるのはそのテナントにアカウントを持つユーザーだけです。
 
